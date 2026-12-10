@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<!-- Apply the saved reading theme before first paint. Tokens are shared with
+     the demo in assets/design-tokens.css; the default is white with blue accents. -->
+<script>
+(function(){try{var t=localStorage.getItem('rabbit-theme');if(t!=='light'&&t!=='moderate'&&t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<title>RABBiT — speech-evoked brain activity</title>
+<meta name="description" content="RABBiT predicts fMRI responses from audio, with zero-shot prediction and participant-specific adaptation.">
+<!-- Social/sharing + canonical. If you move to a custom domain, update the
+     absolute URLs below (and sitemap.xml / robots.txt) to the new origin. -->
+<link rel="canonical" href="https://bridge-ai-neuro.github.io/rabbit/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bridge-ai-neuro.github.io/rabbit/">
+<meta property="og:title" content="RABBiT — speech-evoked brain activity">
+<meta property="og:description" content="RABBiT predicts fMRI responses from audio, with zero-shot prediction and participant-specific adaptation.">
+<meta property="og:image" content="https://bridge-ai-neuro.github.io/rabbit/assets/hero_rabbit_poster.png">
+<meta property="og:image:alt" content="RABBiT predictions of speech-evoked brain activity.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RABBiT — speech-evoked brain activity">
+<meta name="twitter:description" content="RABBiT predicts fMRI responses from audio, with zero-shot prediction and participant-specific adaptation.">
+<meta name="twitter:image" content="https://bridge-ai-neuro.github.io/rabbit/assets/hero_rabbit_poster.png">
+<meta name="twitter:image:alt" content="RABBiT audio-to-fMRI illustration with predicted cortical BOLD.">
+<link rel="stylesheet" href="assets/design-tokens.css?v=2">
+<link rel="stylesheet" href="assets/redesign.css?v=3">
+<link rel="stylesheet" href="assets/pages.css?v=3">
+<link rel="stylesheet" href="assets/continuous.css?v=4">
+<script defer src="assets/site.js?v=3"></script>
+<link rel="stylesheet" href="assets/reading.css?v=11">
+<script defer src="assets/reading.js?v=3"></script>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<!-- KaTeX for in-page LaTeX math rendering (formulas in the architecture section) -->
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
+        onload="renderMathInElement(document.body, { delimiters: [{left:'$$', right:'$$', display:true}, {left:'$', right:'$', display:false}], throwOnError: false });"></script>
+</head>
+<body class="multipage home-page continuous-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main navigation"><div class="inner">
+  <a class="brand" href="./" aria-label="RABBiT overview"><img class="brand-lockup" src="assets/rabbit-lockup-bigeye.png" width="920" height="280" alt="RABBiT"></a>
+  <div class="nav-links" id="nav-sections">
+    <a class="section-link detail-link" href="./" aria-current="page"><img class="icon " src="assets/icons/grid.svg" width="24" height="24" alt="" aria-hidden="true">Overview</a>
+    <a class="section-link" href="#results"><img class="icon " src="assets/icons/bar-chart-2.svg" width="24" height="24" alt="" aria-hidden="true">Results</a>
+    <a class="section-link" href="#how"><img class="icon " src="assets/icons/layers.svg" width="24" height="24" alt="" aria-hidden="true">Methods</a>
+    <a class="section-link" href="#resources"><img class="icon " src="assets/icons/download.svg" width="24" height="24" alt="" aria-hidden="true">Resources</a>
+    <a class="section-link menu-only" href="https://arxiv.org/abs/2607.05171" target="_blank" rel="noopener noreferrer"><img class="icon " src="assets/icons/file-text.svg" width="24" height="24" alt="" aria-hidden="true">Paper</a>
+    <a class="section-link menu-only" href="https://github.com/bridge-ai-neuro/rabbit" target="_blank" rel="noopener noreferrer"><img class="icon " src="assets/icons/code.svg" width="24" height="24" alt="" aria-hidden="true">Code</a></div><div class="right">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch reading theme">
+      <img class="icon ti ti-light" src="assets/icons/sun.svg" width="24" height="24" alt="" aria-hidden="true"><img class="icon ti ti-moderate" src="assets/icons/monitor.svg" width="24" height="24" alt="" aria-hidden="true"><img class="icon ti ti-dark" src="assets/icons/moon.svg" width="24" height="24" alt="" aria-hidden="true">
+    </button>
+    <a class="nav-cta" href="demo/"><img class="icon " src="assets/icons/play-circle.svg" width="24" height="24" alt="" aria-hidden="true">Demo</a>
+    <a class="pill-link" href="https://arxiv.org/pdf/2607.05171" target="_blank" rel="noopener noreferrer"><img class="icon " src="assets/icons/file-text.svg" width="24" height="24" alt="" aria-hidden="true">Paper</a>
+    <a class="pill-link" href="https://github.com/bridge-ai-neuro/rabbit" target="_blank" rel="noopener noreferrer"><img class="icon " src="assets/icons/code.svg" width="24" height="24" alt="" aria-hidden="true">Code</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-sections"><img class="icon " src="assets/icons/menu.svg" width="24" height="24" alt="" aria-hidden="true">Menu</button>
+  </div></div>
+  <progress class="page-progress" max="1" value="0" aria-label="Page reading progress" hidden></progress>
+</nav>
+<nav class="page-nav reading-nav" aria-label="On this page">
+  <ul><li><a data-reading-link href="#top"><img class="icon" src="assets/icons/grid.svg" width="24" height="24" alt="" aria-hidden="true"><span>Overview</span></a></li><li><a data-reading-link href="#what"><img class="icon" src="assets/icons/users.svg" width="24" height="24" alt="" aria-hidden="true"><span>Use cases</span></a></li><li><a data-reading-link href="#results"><img class="icon" src="assets/icons/bar-chart-2.svg" width="24" height="24" alt="" aria-hidden="true"><span>Results</span></a></li><li><a data-reading-link href="#zeroshot"><img class="icon" src="assets/icons/users.svg" width="24" height="24" alt="" aria-hidden="true"><span>Zero-shot results</span></a></li><li><a data-reading-link href="#fewshot"><img class="icon" src="assets/icons/sliders.svg" width="24" height="24" alt="" aria-hidden="true"><span>Few-shot results</span></a></li><li><a data-reading-link href="#foundation"><img class="icon" src="assets/icons/activity.svg" width="24" height="24" alt="" aria-hidden="true"><span>Neuroscience findings</span></a></li><li><a data-reading-link href="#how"><img class="icon" src="assets/icons/layers.svg" width="24" height="24" alt="" aria-hidden="true"><span>Model architecture</span></a></li><li><a data-reading-link href="#resources"><img class="icon" src="assets/icons/download.svg" width="24" height="24" alt="" aria-hidden="true"><span>Resources</span></a></li><li><a data-reading-link href="#cite"><img class="icon" src="assets/icons/file-text.svg" width="24" height="24" alt="" aria-hidden="true"><span>Citation</span></a></li></ul>
+  <a class="side-demo" href="demo/"><img class="icon" src="assets/icons/play-circle.svg" width="24" height="24" alt="" aria-hidden="true"><span><strong>Explore the demo</strong><small>Listen to speech and view predicted brain responses.</small></span></a>
+</nav>
+<nav class="mobile-index" aria-label="On this page"><details id="sectionPicker"><summary><img class="icon" src="assets/icons/layers.svg" width="20" height="20" alt="" aria-hidden="true"><span data-current-section>Overview</span><img class="icon" src="assets/icons/chevron-down.svg" width="20" height="20" alt="" aria-hidden="true"></summary><ul><li><a data-reading-link href="#top"><img class="icon" src="assets/icons/grid.svg" width="24" height="24" alt="" aria-hidden="true"><span>Overview</span></a></li><li><a data-reading-link href="#what"><img class="icon" src="assets/icons/users.svg" width="24" height="24" alt="" aria-hidden="true"><span>Use cases</span></a></li><li><a data-reading-link href="#results"><img class="icon" src="assets/icons/bar-chart-2.svg" width="24" height="24" alt="" aria-hidden="true"><span>Results</span></a></li><li><a data-reading-link href="#zeroshot"><img class="icon" src="assets/icons/users.svg" width="24" height="24" alt="" aria-hidden="true"><span>Zero-shot results</span></a></li><li><a data-reading-link href="#fewshot"><img class="icon" src="assets/icons/sliders.svg" width="24" height="24" alt="" aria-hidden="true"><span>Few-shot results</span></a></li><li><a data-reading-link href="#foundation"><img class="icon" src="assets/icons/activity.svg" width="24" height="24" alt="" aria-hidden="true"><span>Neuroscience findings</span></a></li><li><a data-reading-link href="#how"><img class="icon" src="assets/icons/layers.svg" width="24" height="24" alt="" aria-hidden="true"><span>Model architecture</span></a></li><li><a data-reading-link href="#resources"><img class="icon" src="assets/icons/download.svg" width="24" height="24" alt="" aria-hidden="true"><span>Resources</span></a></li><li><a data-reading-link href="#cite"><img class="icon" src="assets/icons/file-text.svg" width="24" height="24" alt="" aria-hidden="true"><span>Citation</span></a></li></ul></details></nav>
+<main id="main" tabindex="-1">
+<header class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid" data-scroll-scene>
+
+      <!-- LEFT COLUMN — text + links -->
+      <div class="hero-text">
+        <h1 class="hero-title">A foundation model for speech-evoked <span>brain activity.</span></h1>
+
+        <p class="hero-description">RABBiT predicts speech- and language-evoked fMRI responses directly from audio.</p>
+        <p class="hero-hook">One model captures shared brain responses and adapts to individual subjects.</p>
+        <ul class="hero-capabilities" aria-label="RABBiT capabilities and findings" role="list">
+          <li><img class="icon" src="assets/icons/users.svg" width="24" height="24" alt="" aria-hidden="true"><div><strong>Zero-shot prediction</strong><p>Population-level responses to speech, without fMRI.</p></div></li>
+          <li><img class="icon" src="assets/icons/sliders.svg" width="24" height="24" alt="" aria-hidden="true"><div><strong>Few-shot adaptation</strong><p>Personalize to a novel subject with a few minutes of audio and fMRI.</p></div></li>
+          <li><img class="icon" src="assets/icons/bar-chart-2.svg" width="24" height="24" alt="" aria-hidden="true"><div><strong>Outperforms state of the art</strong><p>Better brain alignment in speech and language regions.</p></div></li>
+          <li><img class="icon" src="assets/icons/activity.svg" width="24" height="24" alt="" aria-hidden="true"><div><strong>Language neuroscience</strong><p>Reproduce language findings in neuroscience.</p></div></li>
+        </ul>
+
+        <div class="authors">
+          <strong>Omer Moussa</strong> and
+          <strong>Mariya Toneva</strong>
+        </div>
+        <div class="affiliations">
+          <img class="mpi-logo" width="214" height="42" decoding="async"
+               src="assets/MPI-SWS-Logo.svg" alt="Max Planck Institute for Software Systems">
+        </div>
+
+        <div class="links">
+          <a class="primary" href="https://arxiv.org/pdf/2607.05171" target="_blank" rel="noopener noreferrer"><img class="icon" src="assets/icons/file-text.svg" width="20" height="20" alt="" aria-hidden="true">Read the paper</a>
+          <a class="cta-demo" href="demo/"><img class="icon" src="assets/icons/play-circle.svg" width="20" height="20" alt="" aria-hidden="true">Explore demo</a>
+          <a href="https://github.com/bridge-ai-neuro/rabbit" target="_blank" rel="noopener noreferrer"><img class="icon" src="assets/icons/code.svg" width="20" height="20" alt="" aria-hidden="true">Code</a>
+          </div>
+      </div>
+
+      <!-- RIGHT COLUMN — real RABBiT inference: audio + transcript → model →
+           predicted BOLD on both hemispheres (21styear narrative, demo model). -->
+      <figure class="hero-anim">
+        <video class="hero-video" loop muted playsinline controls preload="none"
+               poster="assets/hero_rabbit_poster.png?v=4"
+               aria-label="Pre-rendered, sped-up RABBiT predictions for the 21st Year narrative. The waveform, display-only transcript, and predicted cortical BOLD are shown together; transcript text is not a model input.">
+          <source src="assets/hero_rabbit.webm?v=4" type="video/webm">
+          <source src="assets/hero_rabbit.mp4?v=4" type="video/mp4">
+          <!-- Fallback for browsers without <video>: the poster, not a heavy GIF. -->
+          <img src="assets/hero_rabbit_poster.png?v=4" width="919" height="1040" decoding="async"
+               alt="RABBiT predicting fMRI BOLD from speech, both cortical hemispheres">
+        </video>
+        <button class="video-replay" type="button" hidden aria-label="Replay the pre-rendered, sped-up animation">Replay animation</button>
+        <p class="video-error" role="status" hidden>Animation unavailable. <a href="assets/hero_rabbit.mp4?v=4">Open the video</a> or <a href="demo/">explore the demo</a>.</p>
+      </figure>
+
+    </div><!-- /.hero-grid -->
+  </div>
+
+</header>
+<section class="use-cases-band" id="what" aria-labelledby="use-title"><div class="content-width" data-scroll-scene>
+  <div class="section-heading"><img class="icon " src="assets/icons/layers.svg" width="24" height="24" alt="" aria-hidden="true"><h2 id="use-title">Two ways to use RABBiT</h2></div>
+  <p class="section-intro">Choose the prediction setting based on the participant data available. To our knowledge, RABBiT is the only speech-to-fMRI foundation model that natively supports both zero-shot prediction and parameter-efficient few-shot adaptation.</p>
+  <div class="use-cards">
+    <article class="use-card">
+      <header class="use-card-header"><img class="icon " src="assets/icons/users.svg" width="24" height="24" alt="" aria-hidden="true"><div><h3>Zero-shot</h3><p>No fMRI needed</p></div></header>
+      <ol class="use-flow" aria-label="Prediction workflow"><li><img class="icon " src="assets/icons/headphones.svg" width="24" height="24" alt="" aria-hidden="true"><strong>Audio</strong><span>Any speech</span><img class="icon flow-arrow" src="assets/icons/arrow-right.svg" width="24" height="24" alt="" aria-hidden="true"></li><li><img class="icon " src="assets/icons/layers.svg" width="24" height="24" alt="" aria-hidden="true"><strong>RABBiT</strong><span>No fitting</span><img class="icon flow-arrow" src="assets/icons/arrow-right.svg" width="24" height="24" alt="" aria-hidden="true"></li><li><img class="icon " src="assets/icons/users.svg" width="24" height="24" alt="" aria-hidden="true"><strong>Prediction</strong><span>Population response</span></li></ol>
+      <p class="case-copy">Predict population-level brain responses to any speech, without requiring fMRI.</p>
+      <details class="data-details"><summary>What data is needed?<img class="icon " src="assets/icons/chevron-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary><p>Only the speech audio is needed at prediction time. No participant-specific fitting is performed. The model is already pretrained on paired audio and fMRI.</p></details>
+      <a class="case-link" href="#zeroshot">Explore zero-shot results<img class="icon " src="assets/icons/arrow-right.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+    </article>
+    <article class="use-card">
+      <header class="use-card-header"><img class="icon " src="assets/icons/user.svg" width="24" height="24" alt="" aria-hidden="true"><div><h3>Few-shot</h3><p>A short calibration recording</p></div></header>
+      <ol class="use-flow" aria-label="Prediction workflow"><li><img class="icon " src="assets/icons/database.svg" width="24" height="24" alt="" aria-hidden="true"><strong>Audio + fMRI</strong><span>Short calibration</span><img class="icon flow-arrow" src="assets/icons/arrow-right.svg" width="24" height="24" alt="" aria-hidden="true"></li><li><img class="icon " src="assets/icons/sliders.svg" width="24" height="24" alt="" aria-hidden="true"><strong>Adapt RABBiT</strong><span>Fit to participant</span><img class="icon flow-arrow" src="assets/icons/arrow-right.svg" width="24" height="24" alt="" aria-hidden="true"></li><li><img class="icon " src="assets/icons/user.svg" width="24" height="24" alt="" aria-hidden="true"><strong>Prediction</strong><span>Participant-specific</span></li></ol>
+      <p class="case-copy">Adapt predictions using a small amount of the participant’s fMRI and corresponding audio. Approximately 10 minutes of recordings improves participant-specific prediction in the evaluated setting.</p>
+      <details class="data-details"><summary>What data is needed?<img class="icon " src="assets/icons/chevron-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary><p>Paired audio and fMRI are used for calibration; subsequent predictions use new audio. Ten minutes refers to recording duration, not optimization time. Evaluation uses separate test recordings.</p></details>
+      <a class="case-link" href="#fewshot">Explore few-shot results<img class="icon " src="assets/icons/arrow-right.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+    </article>
+  </div>
+</div></section>
+
+
+<header class="page-intro content-width chapter-intro" id="results" data-scroll-scene><h2>Results</h2><p>Prediction without participant data, adaptation with a short recording, and analyses of learned brain representations.</p>
+  <div class="metric-guide" id="metrics">
+    <h3>How to read the metrics</h3>
+    <div class="metric-items">
+      <details class="data-details"><summary>Group-level alignment<img class="icon" src="assets/icons/chevron-down.svg" width="20" height="20" alt="" aria-hidden="true"></summary><p>Pearson correlation between predicted and group-average fMRI over time, averaged over vertices within each region. This measures shared response structure.</p></details>
+      <details class="data-details"><summary>Individual-level alignment<img class="icon" src="assets/icons/chevron-down.svg" width="20" height="20" alt="" aria-hidden="true"></summary><p>Correlation with a subject’s measured fMRI. Few-shot evaluation uses a separate test recording to assess adaptation to that subject.</p></details>
+      <details class="data-details"><summary>Inter-subject consistency (ISC)<img class="icon" src="assets/icons/chevron-down.svg" width="20" height="20" alt="" aria-hidden="true"></summary><p>Correlation between one subject’s fMRI and the mean of the other subjects. This is a reference for shared responses, not a strict upper bound on group-level alignment.</p></details>
+    </div>
+  </div>
+</header>
+<div class="results-sequence">
+<section class="section" id="zeroshot" data-result-section tabindex="-1">
+<div class="result-intro" data-scroll-scene>
+  <div class="section-heading"><img class="icon " src="assets/icons/bar-chart-2.svg" width="24" height="24" alt="" aria-hidden="true"><h2>Zero-shot results</h2></div>
+  <p class="section-subtitle">Population prediction from speech alone.</p>
+  <p class="lede">
+    Zero-shot evaluation uses held-out speech from <strong>Narratives and Le Petit Prince</strong>, covering 324 participants with no overlap with training. The comparisons below measure brain alignment with <strong>group-average fMRI responses</strong>.
+  </p>
+
+</div>
+<section class="comparison-section" id="comparison" aria-labelledby="comparison-title">
+  <div class="section-heading"><img class="icon " src="assets/icons/bar-chart-2.svg" width="24" height="24" alt="" aria-hidden="true"><h3 id="comparison-title">Comparison with TRIBEv2</h3></div>
+  <div class="comparison-layout" data-scroll-scene>
+    <figure class="figmedia">
+      <a class="figure-link" href="assets/brain_aggregate_delta_tribe_legend.png" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 4 at full size"><img src="assets/brain_aggregate_delta_tribe_legend.png" width="1450" height="1026" loading="lazy" alt="Cortical difference in correlation: RABBiT minus TRIBEv2. Blue favors RABBiT and orange favors TRIBEv2; the legend spans minus 0.2 to plus 0.2."></a>
+      <figcaption class="figcap"><span class="num">Fig 4</span>Mean difference in Pearson correlation: Δ<em>r</em> = RABBiT − TRIBEv2. Blue favors RABBiT; orange favors TRIBEv2. Display range: −0.2 to +0.2.
+      </figcaption>
+    </figure>
+    <div class="comparison-copy">
+      <h3>Largest gains in auditory and temporal cortex</h3>
+      <p>RABBiT shows stronger brain alignment in auditory and temporal language regions. The models perform similarly across several higher-order language regions; TRIBEv2 leads in precuneus/PCC.</p>
+      <p class="comparison-context">This map averages seven Narratives stories and eight Le Petit Prince sections, using group-average fMRI as the target.</p>
+    </div>
+  </div>
+  <details class="comparison-details">
+    <summary>How this comparison is measured<img class="icon" src="assets/icons/chevron-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary>
+    <dl class="comparison-protocol">
+      <div><dt>Prediction target</dt><dd>Pearson correlation over time between each model’s prediction and the mean fMRI response of subjects hearing the same recording, at each cortical vertex.</dd></div>
+      <div><dt>Aggregation</dt><dd>Compute RABBiT − TRIBEv2 for each recording, then take the arithmetic mean across the 15 included recordings. Le Petit Prince section 2 is absent from this figure’s export.</dd></div>
+      <div><dt>Listening inputs and surface</dt><dd>TRIBEv2’s visual input is zeroed. Its correlations on fsaverage5 are mapped to fsaverage6 by nearest-neighbor interpolation for this cortical visualization.</dd></div>
+      <div><dt>Temporal alignment</dt><dd>The exported map uses saved, model-specific timing offsets for each recording before correlation is computed. The offsets need not be identical across models or recordings.</dd></div>
+    </dl>
+    <p>Regional significance and cohort-level summaries follow below. See <a href="#metrics">metric definitions</a> for group-level alignment, individual responses, and inter-subject consistency.</p>
+  </details>
+</section>
+
+  <div class="figrow reverse" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/vert_story_twosided_bracket_sensorimotorgrouped_with_legend.png?v=1" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 5 at full size"><img loading="lazy" decoding="async" width="2436" height="1507" src="assets/vert_story_twosided_bracket_sensorimotorgrouped_with_legend.png?v=1" alt="Per-region zero-shot brain alignment: RABBiT vs TRIBEv2, with legend for the two models, linear baseline, ISC reference, and significance markers"></a>
+      <figcaption class="figcap"><span class="num">Fig 5</span>Per-region zero-shot brain alignment. RABBiT vs TRIBEv2.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">Region by region</span>
+      <h3 class="figtitle">Performance varies by region.</h3>
+      <p>Region by region, RABBiT's largest gains occur in auditory cortex, STG&nbsp;/&nbsp;STS, temporal pole, insula&nbsp;/&nbsp;FOp, and mPFC. The two models perform similarly across much of higher-order language cortex, with precuneus&nbsp;/&nbsp;PCC the one region where TRIBEv2 significantly leads.</p>
+      <p>Visual and motor regions remain near chance for both models in this naturalistic listening evaluation.</p>
+    </div>
+  </div>
+
+  <div class="figrow figfull" data-scroll-scene>
+    <figure class="figmedia">
+      <a class="figure-link" href="assets/dots_lang_paper_horiz.png?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 6 at full size"><img loading="lazy" decoding="async" width="1600" height="554" src="assets/dots_lang_paper_horiz.png?v=2" alt="Group-level language-ROI correlation for RABBiT, TRIBEv2, linear and full-rank baselines, alongside peer and leave-one-out inter-subject consistency estimates"></a>
+      <figcaption class="figcap"><span class="num">Fig 6</span>$r_\text{group}$ across bilateral language ROIs. Narratives &amp; Le&nbsp;Petit&nbsp;Prince.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">vs the inter-subject consistency measure (ISC)</span>
+      <h3 class="figtitle">Group-level prediction and inter-subject consistency.</h3>
+      <p>Across the two cohorts, RABBiT has higher language-ROI group-level correlation than TRIBEv2 and the linear baseline, with performance similar to the full-rank readout variant. Here, $r_\text{group}$ correlates the prediction with the cohort-mean fMRI response.</p>
+      <p>Gray dots show peer inter-subject consistency; the black dashed line is the leave-one-out ISC estimate, labeled a ceiling in the source figure. It provides a reference for shared response structure, rather than an absolute upper bound on model accuracy or evidence of complete prediction of an individual's response.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="fewshot" data-result-section tabindex="-1">
+<div class="result-intro" data-scroll-scene>
+  <div class="section-heading"><img class="icon " src="assets/icons/sliders.svg" width="24" height="24" alt="" aria-hidden="true"><h2>Few-shot results</h2></div>
+  <p class="section-subtitle">Adaptation from a short calibration recording.</p>
+  <div class="fewshot-intro-layout">
+  <p class="lede">
+    Few-shot adaptation uses a contiguous segment of paired audio and fMRI from the new participant, then evaluates predictions on a separate, fixed test segment. The main benchmark uses <strong>19 participants listening to the 21st Year narrative</strong> and calibration recordings of 5–40 minutes. The ten-minute examples below refer to recording duration, not fitting time.
+  </p>
+    <figure class="fewshot-schematic" id="fewshot-schematic">
+      <a class="figure-link" href="assets/fewshot-adaptation.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the few-shot adaptation schematic at full size">
+        <img src="assets/fewshot-adaptation.svg" width="680" height="224" loading="lazy" decoding="async" alt="Few-shot adaptation: the fixed RABBiT encoder feeds shared and idiosyncratic coefficient heads, each paired with fixed cortical bases. Their responses sum to predicted fMRI. A few minutes of paired audio and fMRI from a new subject tune only the idiosyncratic head: about 115K fitted parameters, roughly 2,000 times fewer than voxel-wise ridge.">
+      </a>
+    </figure>
+  </div>
+</div>
+  <div class="figrow reverse" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/brain_corr_fewshot_21styear_focus_with_legend_normalized_FULL_YlOrRd_unmasked.png?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 7 at full size"><img loading="lazy" decoding="async" width="1548" height="1029" src="assets/brain_corr_fewshot_21styear_focus_with_legend_normalized_FULL_YlOrRd_unmasked.png?v=2" alt="Few-shot predicted-vs-actual correlation for a held-out participant listening to the 21st Year narrative, after ~10 minutes of calibration recordings"></a>
+      <figcaption class="figcap"><span class="num">Fig 7</span>Held-out participant (21st Year narrative), using ~10&nbsp;min of calibration recordings. Normalized 0–1 display scale. Fig&nbsp;8 shows the change in correlation directly.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">Few-shot accuracy</span>
+      <h3 class="figtitle">Prediction after participant-specific adaptation.</h3>
+      <p>This example shows prediction after fitting the deviation coefficient maps using <strong>~10&nbsp;minutes of paired audio and fMRI</strong>. The backbone, temporal brain transformer, shared pathway, and deviation bases remain fixed.</p>
+    </div>
+  </div>
+
+  <div class="figrow" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/brain_delta_21styear_C400_fewshot_focus_with_legend.png?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 8 at full size"><img loading="lazy" decoding="async" width="1447" height="1011" src="assets/brain_delta_21styear_C400_fewshot_focus_with_legend.png?v=2" alt="Cortical map of few-shot minus zero-shot correlation for the same listener: red marks improvement across higher-order language regions, auditory cortex unchanged"></a>
+      <figcaption class="figcap"><span class="num">Fig 8</span>Δ<em>r</em> = few-shot − zero-shot, same listener, −0.1 to +0.1. red ⇒ improved by the 10-min correction, blue ⇒ reduced.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">Few-shot minus zero-shot</span>
+      <h3 class="figtitle">Regional changes after adaptation.</h3>
+      <p>For this participant, the larger improvements occur in <strong>higher-order language regions</strong>, including frontal, inferior-parietal, medial frontal, and precuneus&nbsp;/&nbsp;PCC regions. Auditory cortex changes comparatively little.</p>
+    </div>
+  </div>
+
+  <div class="figrow reverse" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/fewshot_vs_zeroshot_bars.png?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 9 at full size"><img loading="lazy" decoding="async" width="1680" height="966" src="assets/fewshot_vs_zeroshot_bars.png?v=2" alt="Zero-shot and few-shot correlation in the displayed language regions after ten minutes of calibration recordings, with significance markers"></a>
+      <figcaption class="figcap"><span class="num">Fig 9</span>Per-region accuracy. zero-shot (blue) vs few-shot (red). ∗∗&nbsp;p&lt;0.01, ∗∗∗&nbsp;p&lt;0.001.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">Regional comparison</span>
+      <h3 class="figtitle">Zero-shot and adapted predictions.</h3>
+      <p>The displayed higher-order language regions show increased correlation after adaptation using ten minutes of recordings. Both bars use the same pretrained RABBiT model, before and after participant-specific fitting; markers indicate the reported significance levels.</p>
+    </div>
+  </div>
+
+  <div class="figrow" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/w2v_saturation_paper_4bar.png?v=3" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 10 at full size"><img loading="lazy" decoding="async" width="1497" height="731" src="assets/w2v_saturation_paper_4bar.png?v=3" alt="Few-shot vs ridge regression as a function of calibration recording duration, with a legend for the four series: pretrained ridge, brain-tuned ridge, RABBiT without SID, and RABBiT"></a>
+      <figcaption class="figcap"><span class="num">Fig 10</span>Mean language-ROI correlation vs calibration recording duration. 19 participants, fixed test segment. markers are paired <em>t</em>-tests.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">vs per-voxel ridge</span>
+      <h3 class="figtitle">Comparison with voxel-wise ridge regression.</h3>
+      <p>On the main benchmark, RABBiT improves over its zero-shot prediction with <strong>5&nbsp;minutes of calibration recordings</strong> and exceeds both ridge baselines at the tested durations from 5 to 40 minutes. Each method uses the same participant's calibration data.</p>
+      <p>RABBiT updates <strong>~115K parameters per participant</strong>, compared with approximately 222M for the wav2vec2 voxel-wise ridge readout described in the appendix. These are fitted adaptation/readout parameters, not total model sizes.</p>
+    </div>
+  </div>
+
+  <div class="figrow reverse" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/per_roi_top_C400_with_direct.png?v=3" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 11 at full size"><img loading="lazy" decoding="async" width="1488" height="776" src="assets/per_roi_top_C400_with_direct.png?v=3" alt="Per-region relative change in correlation from zero-shot at ten minutes of calibration recordings, showing pretrained ridge, brain-tuned ridge, RABBiT without SID, and RABBiT"></a>
+      <figcaption class="figcap"><span class="num">Fig 11</span>Improvement over own zero-shot at ~10&nbsp;min. ∗∗&nbsp;/&nbsp;∗∗∗ vs zero-shot.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">Ten-minute calibration recordings</span>
+      <h3 class="figtitle">Relative improvement over zero-shot.</h3>
+      <p>At approximately ten minutes of calibration data, the paper reports <strong>30–90% relative increases in correlation</strong> in the displayed higher-order regions. The reference is RABBiT's own zero-shot prediction, not ridge regression; these are relative changes, not percentage-point gains.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="foundation" data-result-section tabindex="-1">
+<div class="result-intro" data-scroll-scene>
+  <div class="section-heading"><img class="icon " src="assets/icons/activity.svg" width="24" height="24" alt="" aria-hidden="true"><h2>Reproducing neuroscience findings</h2></div>
+  <p class="section-subtitle">Probing auditory and language representations.</p>
+  <p class="lede">
+    In addition to prediction accuracy, we examine the model's responses to a speech-intelligibility contrast and the organization of its learned region representations. These analyses test correspondence with established properties of auditory and language cortex.
+  </p>
+
+</div>
+  <div class="figrow reverse" data-scroll-scene>
+    <figure class="figmedia bordered fig-keepsize">
+      <a class="figure-link" href="assets/tribe_style_intact_vs_degraded.png?v=3" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 at full size"><img loading="lazy" decoding="async" width="3320" height="1208" src="assets/tribe_style_intact_vs_degraded.png?v=3" alt="Predicted intact-minus-degraded speech contrast, with a left-lateralized pattern in language-associated cortex"></a>
+      <figcaption class="figcap"><span class="num">Fig 1</span>Predicted intact − degraded speech on the cortical surface.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">Fedorenko language localizer</span>
+      <h3 class="figtitle">Intelligible vs unintelligible speech localizer</h3>
+      <p>Subtracting predicted responses to acoustically degraded speech from those to intact speech yields a <strong>left-lateralized pattern</strong> in frontal, lateral temporal, inferior-parietal, and angular regions.</p>
+      <p>The predicted contrast is smaller in early auditory cortex. This analysis probes a model trained on naturalistic stimuli, without fitting it to the localizer contrast.</p>
+    </div>
+  </div>
+
+  <div class="figrow" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/hierarchy_path_2d_2.png?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 2 at full size"><img loading="lazy" decoding="async" width="1939" height="1019" src="assets/hierarchy_path_2d_2.png?v=2" alt="A greedy similarity walk through the model's learned per-region representations traces the auditory-to-language processing hierarchy"></a>
+      <figcaption class="figcap"><span class="num">Fig 2</span>Greedy similarity walk through the model's learned ROI representations.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">Emergent hierarchy</span>
+      <h3 class="figtitle">A coarse auditory-to-language progression.</h3>
+      <p>Starting from primary auditory cortex, a greedy walk to the nearest unvisited ROI query in cosine-similarity space passes through belt regions, STG&nbsp;/&nbsp;STS, temporal association cortex, and <strong>parietal and frontal language regions</strong>.</p>
+      <p>No hierarchy labels supervise these queries. The resulting ordering is consistent with a coarse auditory-to-language progression; it does not establish a causal processing pathway.</p>
+    </div>
+  </div>
+
+  <p class="kicker-note">
+    These analyses characterize the model's predictions and learned representations. The <a href="#zeroshot">zero-shot results</a> evaluate prediction accuracy without participant-specific fitting; the <a href="#fewshot">few-shot results</a> evaluate adaptation using paired audio and fMRI recordings.
+  </p>
+</section></div>
+<header class="page-intro content-width chapter-intro" id="how" data-scroll-scene><h2>Model architecture</h2><p>How RABBiT maps speech to shared and participant-specific brain responses.</p>
+  <nav class="section-jumps" aria-label="Method sections"><a href="#tbt">Temporal Brain Transformer</a><a href="#sid">Shared–Idiosyncratic Decomposition</a><a href="#ablations">Ablations</a></nav></header>
+<section class="section" id="architecture-details" aria-label="Model architecture">
+
+  <p class="lede">
+    The Temporal Brain Transformer constructs region-level representations from speech. Shared–Idiosyncratic Decomposition maps these representations to a shared response component and a participant-specific deviation. Together they support population prediction and adaptation of the deviation pathway.
+  </p>
+
+  <!-- ─── TBT ─────────────────────────────────────────────────────── -->
+  <h2 class="component-h tbt" id="tbt">
+    <span class="badge tbt">TBT</span>
+    Temporal Brain Transformer
+  </h2>
+  <p class="component-tagline">Region-specific attention over the speech stream.</p>
+  <p>
+    RABBiT learns <strong>one query per cortical region</strong>. Each query attends across the speech sequence to produce a region-level representation $z_i$. The model uses <strong>30 regions</strong> (15 bilateral HCP-MMP1 groupings on fsaverage6); the SID readout then maps these representations to vertex-level predictions. The expression below summarizes a single attention head; the full model uses stacked multi-head blocks.
+  </p>
+  <details class="equation-details" open><summary>Attention equation<img class="icon " src="assets/icons/chevron-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary><div class="formula math">
+    $$\alpha_{i,t} = \operatorname{softmax}_t \! \left( \langle W_Q\, q_i, \; W_K\, x_t \rangle \right), \qquad z_i = \sum_t \alpha_{i,t} \cdot W_V\, x_t \;\in\; \mathbb{R}^{d_o}$$
+  </div></details>
+
+  <div class="figrow reverse" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/transformer.png?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 12 at full size"><img loading="lazy" decoding="async" width="2224" height="1123" src="assets/transformer.png?v=2" alt="RABBiT cross-attention readout: ROI query tokens attend to the speech-token sequence"></a>
+      <figcaption class="figcap"><span class="num">Fig 12</span>ROI query tokens attend to the speech-token sequence.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">TBT readout</span>
+      <h3 class="figtitle">One query per region.</h3>
+      <p>Each brain region learns its own query over the speech stream. Rather than pooling speech uniformly, every region selectively gathers the moments most relevant to it, producing a compact region-level representation <strong>z<sub>i</sub></strong>.</p>
+    </div>
+  </div>
+
+  <!-- ─── SID ─────────────────────────────────────────────────────── -->
+  <h2 class="component-h sid" id="sid">
+    <span class="badge sid">SID</span>
+    Shared–Idiosyncratic Decomposition
+  </h2>
+  <p class="component-tagline">Shared population structure and participant-specific deviations.</p>
+  <p>
+    Each region's predicted response combines a <strong>shared basis</strong> ($\Phi_i$) and a <strong>participant-specific deviation basis</strong> ($\Delta_{i,s}$), with stimulus-dependent coefficients. For a new participant, zero-shot prediction uses the shared basis together with the average deviation basis learned from the training cohort. Few-shot adaptation retains those bases and fits the deviation coefficient maps to the new participant's calibration recordings.
+  </p>
+  <details class="equation-details" open><summary>Prediction equation<img class="icon " src="assets/icons/chevron-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary><div class="formula math">
+    $$\hat{y}^{(s)}_i = \pi_i(z_i) \, \Phi_i \;+\; \rho_i(z_i) \, \Delta_{i,s}$$
+  </div></details>
+  <p class="formula-legend">
+    $\pi_i$ and $\rho_i$ map the region representation $z_i$ to shared and deviation coefficients. For a new participant, $\Delta_{i,s}$ is initialized to the training-cohort average and held fixed. Few-shot updates only the parameters of $\rho_i$; the backbone, transformer, shared maps, and all bases remain frozen.
+  </p>
+
+  <div class="figrow figfull" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/training-process.png?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 13 at full size"><img loading="lazy" decoding="async" width="2700" height="833" src="assets/training-process.png?v=2" alt="RABBiT pipeline: audio → speech backbone → TBT → SID → predicted fMRI"></a>
+      <figcaption class="figcap"><span class="num">Fig 13</span>audio → speech backbone → TBT → SID → predicted fMRI.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">End to end</span>
+      <h3 class="figtitle">From speech to brain.</h3>
+      <p>A brain-tuned speech model converts audio into speech representations. The <strong>Temporal Brain Transformer</strong> routes them into region-level representations. <strong>SID</strong> then separates every prediction into a shared population response and a compact participant-specific deviation before producing high-resolution fMRI predictions.</p>
+      <p>Training uses paired audio and fMRI from CNeuroMod Friends, with LoRA adaptation of the speech backbone. Cohort size, recording conditions, and data splits are documented in the <a href="https://arxiv.org/pdf/2607.05171" target="_blank" rel="noopener noreferrer">paper's Methods and appendix</a>.</p>
+    </div>
+  </div>
+
+  <!-- ─── WHY IT WORKS — ablations + diagnostic, folded into How it works ── -->
+  <h2 class="component-h" id="ablations">Component analyses and ablations</h2>
+  <p class="component-tagline">Evaluating model components and shared response structure.</p>
+
+  <div class="figrow reverse" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/appendix_variants_lang_sig.png?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 14 at full size"><img loading="lazy" decoding="async" width="1548" height="1084" src="assets/appendix_variants_lang_sig.png?v=2" alt="Component ablations: removing brain-tuning or the temporal brain transformer hurts; the decomposition matches a far larger per-subject readout"></a>
+      <figcaption class="figcap"><span class="num">Fig 14</span>Zero-shot accuracy as components are removed or swapped.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">Ablations</span>
+      <h3 class="figtitle">Contributions to zero-shot prediction.</h3>
+      <p>Removing <strong>brain-tuning</strong> produces the largest reduction in zero-shot correlation; removing the Temporal Brain Transformer also reduces performance. Replacing SID with full participant-specific readouts gives no significant improvement in the reported comparison, despite roughly five times as many trainable model parameters. Replacing wav2vec2-base with WavLM-large provides little additional benefit in this evaluation.</p>
+    </div>
+  </div>
+
+  <div class="figrow" data-scroll-scene>
+    <figure class="figmedia bordered">
+      <a class="figure-link" href="assets/sid_diagnostic.png?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 15 at full size"><img loading="lazy" decoding="async" width="1500" height="511" src="assets/sid_diagnostic.png?v=2" alt="Correlation with a group average including or excluding the participant, compared across auditory and language regions"></a>
+      <figcaption class="figcap"><span class="num">Fig 15</span>Group average <em>including</em> (blue) vs <em>excluding</em> (orange) the listener.</figcaption>
+    </figure>
+    <div class="figbody">
+      <span class="figref">The diagnostic</span>
+      <h3 class="figtitle">Shared and participant-specific response structure.</h3>
+      <p>Correlations with the group average decrease more in higher-order language regions when the participant is excluded from that average. This pattern motivates the distinction between shared and participant-specific response components.</p>
+      <p>The same regions tend to show larger few-shot gains. The averaging diagnostic describes this association; it does not by itself establish the cause of the gains.</p>
+    </div>
+  </div>
+  <p class="kicker-note">
+    <strong>Evaluation scope.</strong> The reported transfer results primarily concern English naturalistic listening and auditory/language regions. Generalization to other languages, reading, conversation, and multimodal tasks requires further evaluation. Few-shot results concern adaptation to individual participants, rather than a single calibration for an entire new dataset. Training and evaluation details are provided in the paper's Methods and limitations.
+  </p>
+</section>
+<section class="section util" id="resources">
+  <div class="section-heading"><img class="icon " src="assets/icons/download.svg" width="24" height="24" alt="" aria-hidden="true"><h2>Resources</h2></div>
+  <p class="section-subtitle">Code, weights, demos.</p>
+  <p class="lede">
+    Paper, implementation, prediction examples, and source datasets.
+  </p>
+
+  <div class="resources" data-scroll-scene>
+    <a class="res res-demo" href="demo/">
+      <img class="icon" src="assets/icons/play-circle.svg" width="20" height="20" alt="" aria-hidden="true">
+      <span class="res-name">Browser demo</span>
+      <span class="res-desc">Replay precomputed audio-to-fMRI examples, or use experimental microphone inference on a supported desktop. Predictions estimate a population response, without fitting to the visitor.</span>
+      <span class="res-tag">interactive</span>
+    </a>
+    <a class="res" href="https://arxiv.org/pdf/2607.05171" target="_blank" rel="noopener noreferrer">
+      <img class="icon" src="assets/icons/file-text.svg" width="20" height="20" alt="" aria-hidden="true">
+      <span class="res-name">Paper (PDF)</span>
+      <span class="res-desc">The full paper, including methods, results, and appendix.</span>
+      <span class="res-tag">arXiv</span>
+    </a>
+    <a class="res" href="https://github.com/bridge-ai-neuro/rabbit" target="_blank" rel="noopener noreferrer">
+      <img class="icon" src="assets/icons/code.svg" width="20" height="20" alt="" aria-hidden="true">
+      <span class="res-name">Code</span>
+      <span class="res-desc">PyTorch implementation and inference examples. Apache-2.0.</span>
+      <span class="res-tag">GitHub</span>
+    </a>
+    <a class="res" href="https://github.com/bridge-ai-neuro/rabbit/blob/main/notebooks/demo.ipynb" target="_blank" rel="noopener noreferrer">
+      <img class="icon" src="assets/icons/book-open.svg" width="20" height="20" alt="" aria-hidden="true">
+      <span class="res-name">Demo notebook</span>
+      <span class="res-desc">A worked example of loading RABBiT and predicting fMRI from audio.</span>
+      <span class="res-tag">GitHub</span>
+    </a>
+    <a class="res" href="#release-status">
+      <img class="icon" src="assets/icons/download.svg" width="20" height="20" alt="" aria-hidden="true">
+      <span class="res-name">Browser model</span>
+      <span class="res-desc">The ONNX weights used for experimental microphone inference.</span>
+      <span class="res-tag">ONNX export</span>
+    </a>
+    <a class="res" href="#datasets">
+      <img class="icon" src="assets/icons/database.svg" width="20" height="20" alt="" aria-hidden="true">
+      <span class="res-name">Data</span>
+      <span class="res-desc">CNeuroMod Friends, Narratives, and Le Petit Prince. Source repositories and access information.</span>
+      <span class="res-tag">external</span>
+    </a>
+  </div>
+
+  <div class="resource-details" id="release-status">
+    <h3>Model availability</h3>
+    <p>The <a href="https://huggingface.co/omermosa/rabbit" target="_blank" rel="noopener noreferrer">RABBiT model repository</a> currently provides the <code>rabbit_fp32.onnx</code> browser export. Its approximately 422 MB download starts only when you choose to load the microphone model. Recorded examples work without these weights.</p>
+  </div>
+  <div class="resource-details" id="datasets">
+    <h3>Source datasets</h3>
+    <ul class="dataset-links">
+      <li><a href="https://www.cneuromod.ca/">CNeuroMod Friends</a><span>Project and data access</span></li>
+      <li><a href="https://openneuro.org/datasets/ds002345">Narratives</a><span>Dataset on OpenNeuro</span></li>
+      <li><a href="https://openneuro.org/datasets/ds003643">Le Petit Prince</a><span>Dataset on OpenNeuro</span></li>
+    </ul>
+  </div>
+</section><section class="section util" id="cite">
+  <div class="section-heading"><img class="icon " src="assets/icons/file-text.svg" width="24" height="24" alt="" aria-hidden="true"><h2>Citation</h2></div>
+  <p class="section-subtitle">BibTeX</p>
+  <p class="lede">If RABBiT is useful for your work, please cite it.</p>
+  <div class="citation-actions"><button type="button" id="copy-citation" hidden>Copy BibTeX</button><a href="assets/rabbit.bib" download="rabbit.bib">Download .bib</a><span id="citation-status" role="status"></span></div>
+  <pre class="bib" id="citation-text" tabindex="0" aria-label="BibTeX citation">@article{moussa2026rabbit,
+  title     = {RABBiT: Rapidly Adaptive {BOLD} Foundation Model via Brain-Tuning
+               for Accurate Zero-Shot and Few-Shot Prediction of
+               Speech-Elicited Responses in the Brain},
+  author    = {Moussa, Omer and Toneva, Mariya},
+  journal   = {arXiv preprint arXiv:2607.05171},
+  year      = {2026},
+  doi       = {10.48550/arXiv.2607.05171},
+  url       = {https://arxiv.org/abs/2607.05171}
+}</pre>
+</section><section class="section" id="acknowledgements"><div class="section-heading"><h2>Acknowledgements</h2></div><p>
+      <strong>Acknowledgements.</strong> RABBiT builds on data from the
+      <a href="https://www.cneuromod.ca/">CNeuroMod project</a>,
+      <a href="https://openneuro.org/datasets/ds002345">the Narratives dataset</a>, and
+      <a href="https://openneuro.org/datasets/ds003643">Le Petit Prince (Bhattasali et al.)</a>.
+      We thank the CNeuroMod team for the Friends fMRI release and the
+      <a href="https://github.com/facebookresearch/tribev2">TRIBEv2 authors</a> for code + checkpoints.
+    </p></section>
+</main>
+<footer class="site-footer"><div class="inner">
+  <div><a class="footer-brand" href="./">RABBiT</a><p>Max Planck Institute for Software Systems</p></div>
+  <nav aria-label="Research resources"><a href="#results">Results</a><a href="#how">Methods</a><a href="#resources">Resources</a><a href="#cite">Citation</a></nav>
+</div></footer>
+</body>
+</html>

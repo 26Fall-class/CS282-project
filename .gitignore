@@ -1,0 +1,82 @@
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+node_modules/
+
+# Local secrets (keep example templates)
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# Downloaded datasets and generated results
+datasets/
+raw_data/
+checkpoints/
+outputs/
+results/
+runs/
+wandb/
+lightning_logs/
+logs/
+*.log
+
+# MRI data and large numeric arrays
+*.nii
+*.nii.gz
+*.nrrd
+*.nhdr
+*.h5
+*.hdf5
+*.hf5
+*.npy
+*.npz
+*.mat
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Downloaded videos
+*.mkv
+*.mp4
+*.avi
+*.mov
+
+# Incomplete downloads
+*.part
+*.partial
+*.crdownload
