@@ -46,6 +46,7 @@ id_ed25519
 .vscode/
 .idea/
 .DS_Store
+DS_STORE
 Thumbs.db
 Desktop.ini
 *.swp
