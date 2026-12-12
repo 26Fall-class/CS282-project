@@ -5,26 +5,38 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.pyre/
+.pytype/
+.tox/
+.nox/
 .ipynb_checkpoints/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 
 # Virtual environments
 .venv/
 venv/
 env/
+ENV/
+.conda/
 
 # Build outputs
 build/
 dist/
 *.egg-info/
+*.egg
+.eggs/
 node_modules/
+_site/
 
 # Local secrets (keep example templates)
 .env
 .env.*
 !.env.example
 !.env.template
+!.env.*.example
 *.pem
 *.key
 id_rsa
@@ -38,8 +50,15 @@ Thumbs.db
 Desktop.ini
 *.swp
 *.swo
+*~
+*.tmp
+*.bak
 
 # Downloaded datasets and generated results
+# Anchor data/ to project roots: src/rabbit/data/ contains source code.
+/data/
+/rabbit-main/data/
+/rabbit copy/rabbit copy src/data/
 datasets/
 raw_data/
 checkpoints/
@@ -49,7 +68,22 @@ runs/
 wandb/
 lightning_logs/
 logs/
+run_logs/
 *.log
+slurm-*.out
+events.out.tfevents.*
+
+# Download and model-library caches
+.cache/
+.huggingface/
+hf_cache/
+torch_cache/
+
+# Downloaded repository archives at the repository root
+/*.zip
+/*.tar
+/*.tar.gz
+/*.tgz
 
 # MRI data and large numeric arrays
 *.nii
