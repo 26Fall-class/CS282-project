@@ -1,0 +1,561 @@
+{
+  "21styear": {
+    "zero_shot": {
+      "Friends_PT": {
+        "group": {
+          "num_segments": 40,
+          "top1_pct": 32.5,
+          "top5_pct": 65.0,
+          "top10_pct": 77.5,
+          "median_rank": 3.0,
+          "mean_diag_r": 0.16162811486278914
+        },
+        "indiv_mean": {
+          "num_segments": 40,
+          "top1_pct": 18.0,
+          "top5_pct": 48.0,
+          "top10_pct": 66.0,
+          "median_rank": 6.4,
+          "mean_diag_r": 0.0853517675420353
+        }
+      },
+      "Naive_Joint8": {
+        "group": {
+          "num_segments": 40,
+          "top1_pct": 45.0,
+          "top5_pct": 67.5,
+          "top10_pct": 75.0,
+          "median_rank": 2.0,
+          "mean_diag_r": 0.16964350440495132
+        },
+        "indiv_mean": {
+          "num_segments": 40,
+          "top1_pct": 26.5,
+          "top5_pct": 53.5,
+          "top10_pct": 68.0,
+          "median_rank": 4.7,
+          "mean_diag_r": 0.08879978067631421
+        }
+      },
+      "LTPE_Joint8": {
+        "group": {
+          "num_segments": 40,
+          "top1_pct": 47.5,
+          "top5_pct": 70.0,
+          "top10_pct": 77.5,
+          "median_rank": 2.0,
+          "mean_diag_r": 0.1806103681802363
+        },
+        "indiv_mean": {
+          "num_segments": 40,
+          "top1_pct": 27.0,
+          "top5_pct": 59.0,
+          "top10_pct": 69.5,
+          "median_rank": 4.0,
+          "mean_diag_r": 0.09484653809803126
+        }
+      },
+      "LTPE_UDS_RABBiT": {
+        "group": {
+          "num_segments": 40,
+          "top1_pct": 45.0,
+          "top5_pct": 72.5,
+          "top10_pct": 82.5,
+          "median_rank": 2.0,
+          "mean_diag_r": 0.1775907914645229
+        },
+        "indiv_mean": {
+          "num_segments": 40,
+          "top1_pct": 25.0,
+          "top5_pct": 55.5,
+          "top10_pct": 69.5,
+          "median_rank": 5.0,
+          "mean_diag_r": 0.09319107926363755
+        }
+      },
+      "ML_LTPE_UDS": {
+        "group": {
+          "num_segments": 40,
+          "top1_pct": 50.0,
+          "top5_pct": 75.0,
+          "top10_pct": 85.0,
+          "median_rank": 1.5,
+          "mean_diag_r": 0.20201791404798009
+        },
+        "indiv_mean": {
+          "num_segments": 40,
+          "top1_pct": 27.0,
+          "top5_pct": 59.5,
+          "top10_pct": 71.5,
+          "median_rank": 3.9,
+          "mean_diag_r": 0.1059205132025848
+        }
+      }
+    },
+    "few_shot": {
+      "LTPE_UDS_RABBiT": {
+        "AppE2_Base": {
+          "100": {
+            "top1_pct": 17.5,
+            "top5_pct": 50.0,
+            "top10_pct": 65.0,
+            "median_rank": 6.7
+          },
+          "200": {
+            "top1_pct": 25.5,
+            "top5_pct": 51.0,
+            "top10_pct": 65.0,
+            "median_rank": 6.3
+          },
+          "400": {
+            "top1_pct": 26.0,
+            "top5_pct": 56.5,
+            "top10_pct": 71.0,
+            "median_rank": 5.0
+          },
+          "1600": {
+            "top1_pct": 33.5,
+            "top5_pct": 64.0,
+            "top10_pct": 76.5,
+            "median_rank": 3.7
+          }
+        },
+        "ClosedForm_BayesMAP": {
+          "100": {
+            "top1_pct": 26.0,
+            "top5_pct": 55.0,
+            "top10_pct": 69.5,
+            "median_rank": 5.2
+          },
+          "200": {
+            "top1_pct": 26.5,
+            "top5_pct": 55.0,
+            "top10_pct": 69.0,
+            "median_rank": 5.3
+          },
+          "400": {
+            "top1_pct": 27.5,
+            "top5_pct": 56.5,
+            "top10_pct": 70.0,
+            "median_rank": 4.9
+          },
+          "1600": {
+            "top1_pct": 32.0,
+            "top5_pct": 63.0,
+            "top10_pct": 74.5,
+            "median_rank": 3.9
+          }
+        },
+        "Bayes_SR_AdaFS": {
+          "100": {
+            "top1_pct": 25.0,
+            "top5_pct": 59.5,
+            "top10_pct": 68.5,
+            "median_rank": 4.4
+          },
+          "200": {
+            "top1_pct": 28.5,
+            "top5_pct": 55.0,
+            "top10_pct": 71.5,
+            "median_rank": 4.2
+          },
+          "400": {
+            "top1_pct": 29.0,
+            "top5_pct": 57.0,
+            "top10_pct": 72.0,
+            "median_rank": 4.6
+          },
+          "1600": {
+            "top1_pct": 34.0,
+            "top5_pct": 65.5,
+            "top10_pct": 76.0,
+            "median_rank": 3.7
+          }
+        },
+        "Bilinear_LoRA_Basis": {
+          "100": {
+            "top1_pct": 26.0,
+            "top5_pct": 58.5,
+            "top10_pct": 69.0,
+            "median_rank": 4.9
+          },
+          "200": {
+            "top1_pct": 29.0,
+            "top5_pct": 54.5,
+            "top10_pct": 71.0,
+            "median_rank": 4.2
+          },
+          "400": {
+            "top1_pct": 28.5,
+            "top5_pct": 57.0,
+            "top10_pct": 72.0,
+            "median_rank": 4.6
+          },
+          "1600": {
+            "top1_pct": 35.5,
+            "top5_pct": 64.5,
+            "top10_pct": 77.5,
+            "median_rank": 3.3
+          }
+        }
+      },
+      "ML_LTPE_UDS": {
+        "AppE2_Base": {
+          "100": {
+            "top1_pct": 20.0,
+            "top5_pct": 44.0,
+            "top10_pct": 64.0,
+            "median_rank": 7.7
+          },
+          "200": {
+            "top1_pct": 27.0,
+            "top5_pct": 50.5,
+            "top10_pct": 63.0,
+            "median_rank": 6.8
+          },
+          "400": {
+            "top1_pct": 32.0,
+            "top5_pct": 53.0,
+            "top10_pct": 73.0,
+            "median_rank": 6.2
+          },
+          "1600": {
+            "top1_pct": 38.5,
+            "top5_pct": 62.0,
+            "top10_pct": 75.0,
+            "median_rank": 3.2
+          }
+        },
+        "ClosedForm_BayesMAP": {
+          "100": {
+            "top1_pct": 27.0,
+            "top5_pct": 58.5,
+            "top10_pct": 71.5,
+            "median_rank": 4.1
+          },
+          "200": {
+            "top1_pct": 28.5,
+            "top5_pct": 58.5,
+            "top10_pct": 72.5,
+            "median_rank": 4.1
+          },
+          "400": {
+            "top1_pct": 31.0,
+            "top5_pct": 60.5,
+            "top10_pct": 72.5,
+            "median_rank": 4.0
+          },
+          "1600": {
+            "top1_pct": 37.5,
+            "top5_pct": 65.5,
+            "top10_pct": 75.5,
+            "median_rank": 2.8
+          }
+        },
+        "Bayes_SR_AdaFS": {
+          "100": {
+            "top1_pct": 29.0,
+            "top5_pct": 59.5,
+            "top10_pct": 70.5,
+            "median_rank": 4.4
+          },
+          "200": {
+            "top1_pct": 31.0,
+            "top5_pct": 57.0,
+            "top10_pct": 70.0,
+            "median_rank": 4.5
+          },
+          "400": {
+            "top1_pct": 32.0,
+            "top5_pct": 57.0,
+            "top10_pct": 73.0,
+            "median_rank": 4.8
+          },
+          "1600": {
+            "top1_pct": 38.5,
+            "top5_pct": 62.5,
+            "top10_pct": 76.0,
+            "median_rank": 3.2
+          }
+        },
+        "Bilinear_LoRA_Basis": {
+          "100": {
+            "top1_pct": 29.5,
+            "top5_pct": 59.5,
+            "top10_pct": 70.5,
+            "median_rank": 4.4
+          },
+          "200": {
+            "top1_pct": 31.0,
+            "top5_pct": 57.0,
+            "top10_pct": 69.5,
+            "median_rank": 4.6
+          },
+          "400": {
+            "top1_pct": 32.0,
+            "top5_pct": 57.0,
+            "top10_pct": 73.5,
+            "median_rank": 4.8
+          },
+          "1600": {
+            "top1_pct": 37.0,
+            "top5_pct": 62.5,
+            "top10_pct": 75.0,
+            "median_rank": 3.5
+          }
+        }
+      }
+    },
+    "num_segments": 40,
+    "seg_seconds": 14.9
+  },
+  "moth_unseen": {
+    "zero_shot": {
+      "Friends_PT": {
+        "num_segments": 77,
+        "top1_pct": 9.09090909090909,
+        "top5_pct": 31.818181818181817,
+        "top10_pct": 44.8051948051948,
+        "median_rank": 13.5
+      },
+      "LTPE_Joint8": {
+        "num_segments": 77,
+        "top1_pct": 24.025974025974026,
+        "top5_pct": 47.4025974025974,
+        "top10_pct": 62.98701298701299,
+        "median_rank": 7.0
+      },
+      "LTPE_UDS_RABBiT": {
+        "num_segments": 77,
+        "top1_pct": 22.727272727272727,
+        "top5_pct": 44.8051948051948,
+        "top10_pct": 58.44155844155844,
+        "median_rank": 7.0
+      },
+      "ML_LTPE_UDS": {
+        "num_segments": 77,
+        "top1_pct": 20.77922077922078,
+        "top5_pct": 46.103896103896105,
+        "top10_pct": 65.58441558441558,
+        "median_rank": 6.0
+      }
+    },
+    "few_shot": {
+      "LTPE_UDS_RABBiT": {
+        "AppE2_Base": {
+          "100": {
+            "top1_pct": 14.935064935064936,
+            "top5_pct": 37.66233766233766,
+            "top10_pct": 48.05194805194805,
+            "median_rank": 11.5
+          },
+          "200": {
+            "top1_pct": 14.935064935064936,
+            "top5_pct": 40.259740259740255,
+            "top10_pct": 52.59740259740259,
+            "median_rank": 9.5
+          },
+          "400": {
+            "top1_pct": 23.376623376623378,
+            "top5_pct": 46.103896103896105,
+            "top10_pct": 60.38961038961038,
+            "median_rank": 7.0
+          },
+          "800": {
+            "top1_pct": 27.272727272727273,
+            "top5_pct": 58.44155844155844,
+            "top10_pct": 68.18181818181819,
+            "median_rank": 4.0
+          }
+        },
+        "ClosedForm_BayesMAP": {
+          "100": {
+            "top1_pct": 22.727272727272727,
+            "top5_pct": 44.8051948051948,
+            "top10_pct": 60.38961038961039,
+            "median_rank": 7.0
+          },
+          "200": {
+            "top1_pct": 24.025974025974026,
+            "top5_pct": 44.8051948051948,
+            "top10_pct": 61.688311688311686,
+            "median_rank": 7.0
+          },
+          "400": {
+            "top1_pct": 25.324675324675326,
+            "top5_pct": 49.35064935064935,
+            "top10_pct": 63.63636363636364,
+            "median_rank": 5.5
+          },
+          "800": {
+            "top1_pct": 25.974025974025974,
+            "top5_pct": 50.0,
+            "top10_pct": 66.88311688311688,
+            "median_rank": 5.5
+          }
+        },
+        "Bayes_SR_AdaFS": {
+          "100": {
+            "top1_pct": 20.12987012987013,
+            "top5_pct": 48.05194805194805,
+            "top10_pct": 61.688311688311686,
+            "median_rank": 6.0
+          },
+          "200": {
+            "top1_pct": 19.48051948051948,
+            "top5_pct": 46.103896103896105,
+            "top10_pct": 57.79220779220779,
+            "median_rank": 7.0
+          },
+          "400": {
+            "top1_pct": 25.974025974025977,
+            "top5_pct": 48.7012987012987,
+            "top10_pct": 63.63636363636363,
+            "median_rank": 6.0
+          },
+          "800": {
+            "top1_pct": 28.57142857142857,
+            "top5_pct": 58.44155844155844,
+            "top10_pct": 68.18181818181819,
+            "median_rank": 4.0
+          }
+        },
+        "Bilinear_LoRA_Basis": {
+          "100": {
+            "top1_pct": 20.77922077922078,
+            "top5_pct": 47.4025974025974,
+            "top10_pct": 61.688311688311686,
+            "median_rank": 6.5
+          },
+          "200": {
+            "top1_pct": 18.18181818181818,
+            "top5_pct": 44.15584415584415,
+            "top10_pct": 57.79220779220779,
+            "median_rank": 7.5
+          },
+          "400": {
+            "top1_pct": 26.623376623376622,
+            "top5_pct": 50.64935064935065,
+            "top10_pct": 64.28571428571428,
+            "median_rank": 5.0
+          },
+          "800": {
+            "top1_pct": 37.01298701298701,
+            "top5_pct": 61.03896103896104,
+            "top10_pct": 74.02597402597402,
+            "median_rank": 3.0
+          }
+        }
+      },
+      "ML_LTPE_UDS": {
+        "AppE2_Base": {
+          "100": {
+            "top1_pct": 22.07792207792208,
+            "top5_pct": 46.103896103896105,
+            "top10_pct": 62.33766233766234,
+            "median_rank": 6.5
+          },
+          "200": {
+            "top1_pct": 23.376623376623378,
+            "top5_pct": 50.64935064935065,
+            "top10_pct": 64.28571428571428,
+            "median_rank": 5.0
+          },
+          "400": {
+            "top1_pct": 25.974025974025977,
+            "top5_pct": 53.246753246753244,
+            "top10_pct": 65.58441558441558,
+            "median_rank": 5.0
+          },
+          "800": {
+            "top1_pct": 31.16883116883117,
+            "top5_pct": 55.84415584415585,
+            "top10_pct": 68.83116883116884,
+            "median_rank": 4.0
+          }
+        },
+        "ClosedForm_BayesMAP": {
+          "100": {
+            "top1_pct": 21.42857142857143,
+            "top5_pct": 46.753246753246756,
+            "top10_pct": 66.23376623376623,
+            "median_rank": 5.5
+          },
+          "200": {
+            "top1_pct": 21.42857142857143,
+            "top5_pct": 47.40259740259741,
+            "top10_pct": 66.23376623376623,
+            "median_rank": 5.5
+          },
+          "400": {
+            "top1_pct": 25.324675324675326,
+            "top5_pct": 49.35064935064935,
+            "top10_pct": 65.58441558441558,
+            "median_rank": 6.0
+          },
+          "800": {
+            "top1_pct": 29.22077922077922,
+            "top5_pct": 53.896103896103895,
+            "top10_pct": 65.58441558441558,
+            "median_rank": 5.5
+          }
+        },
+        "Bayes_SR_AdaFS": {
+          "100": {
+            "top1_pct": 27.92207792207792,
+            "top5_pct": 50.0,
+            "top10_pct": 64.28571428571428,
+            "median_rank": 5.5
+          },
+          "200": {
+            "top1_pct": 23.376623376623378,
+            "top5_pct": 50.0,
+            "top10_pct": 64.93506493506493,
+            "median_rank": 5.5
+          },
+          "400": {
+            "top1_pct": 26.623376623376622,
+            "top5_pct": 52.5974025974026,
+            "top10_pct": 65.58441558441558,
+            "median_rank": 5.5
+          },
+          "800": {
+            "top1_pct": 31.16883116883117,
+            "top5_pct": 56.493506493506494,
+            "top10_pct": 68.83116883116884,
+            "median_rank": 4.0
+          }
+        },
+        "Bilinear_LoRA_Basis": {
+          "100": {
+            "top1_pct": 27.92207792207792,
+            "top5_pct": 50.0,
+            "top10_pct": 63.63636363636363,
+            "median_rank": 5.5
+          },
+          "200": {
+            "top1_pct": 23.376623376623378,
+            "top5_pct": 50.0,
+            "top10_pct": 64.93506493506493,
+            "median_rank": 5.5
+          },
+          "400": {
+            "top1_pct": 27.272727272727273,
+            "top5_pct": 51.2987012987013,
+            "top10_pct": 68.18181818181819,
+            "median_rank": 4.5
+          },
+          "800": {
+            "top1_pct": 31.81818181818182,
+            "top5_pct": 59.740259740259745,
+            "top10_pct": 72.07792207792207,
+            "median_rank": 3.5
+          }
+        }
+      }
+    },
+    "num_segments": 77,
+    "seg_seconds": 30.0
+  },
+  "wall_seconds": 948.8
+}

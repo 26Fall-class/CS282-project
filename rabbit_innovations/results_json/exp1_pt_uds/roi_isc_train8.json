@@ -1,0 +1,52 @@
+{
+  "train_subjects": [
+    "UTS01",
+    "UTS02",
+    "UTS03",
+    "UTS04",
+    "UTS05",
+    "UTS06",
+    "UTS07",
+    "UTS08"
+  ],
+  "stories": [
+    "stagefright",
+    "swimmingwithastronauts",
+    "thatthingonmyarm"
+  ],
+  "roi_isc": {
+    "aud_primary_lh": 0.060833400736252465,
+    "aud_primary_rh": 0.039834370628038115,
+    "aud_belt_lh": 0.0851616341775904,
+    "aud_belt_rh": 0.07183055952191353,
+    "stg_sts_lh": 0.09189669529344731,
+    "stg_sts_rh": 0.07838410756085068,
+    "temporal_pole_lh": 0.024266480060759932,
+    "temporal_pole_rh": 0.015743933618068695,
+    "posterior_temp_lh": 0.05641063360963016,
+    "posterior_temp_rh": 0.07459342815369988,
+    "angular_gyrus_lh": 0.07143898603195944,
+    "angular_gyrus_rh": 0.07585978034573296,
+    "supramarginal_lh": 0.036441905870257564,
+    "supramarginal_rh": 0.031843670449840523,
+    "ifg_lh": 0.04481093620415777,
+    "ifg_rh": 0.03785920362376297,
+    "mfg_dlpfc_lh": 0.05564490263350308,
+    "mfg_dlpfc_rh": 0.044475508065564405,
+    "mpfc_tom_lh": 0.03362402197672054,
+    "mpfc_tom_rh": 0.02543898807683339,
+    "precuneus_pcc_lh": 0.06001356374084328,
+    "precuneus_pcc_rh": 0.06334244386137775,
+    "motor_lh": 0.021374043770871747,
+    "motor_rh": 0.02016218355856836,
+    "insula_fop_lh": 0.02669869817327708,
+    "insula_fop_rh": 0.024375967953043677,
+    "visual_early_lh": 0.016635084447140493,
+    "visual_early_rh": 0.011795672066606736,
+    "visual_higher_lh": 0.027820895775221288,
+    "visual_higher_rh": 0.02328303738613613
+  },
+  "mean_lang20_isc": 0.052819657331929185,
+  "mean_all30_isc": 0.04506315791238902,
+  "std_all30_isc": 0.023065913001978286
+}
