@@ -55,6 +55,11 @@ def main() -> None:
     if not val_clips and manifest.clip_names:
         val_clips = [manifest.clip_names[-1]]  # default: last clip as val
     train_clips, val_clips, _ = manifest.split(val_clips=val_clips, test_clips=test_clips)
+    if "train_clips" in data_cfg:
+        selected = data_cfg["train_clips"]
+        if not selected or not set(selected).issubset(train_clips) or len(selected) != len(set(selected)):
+            raise ValueError("Invalid training subset or held-out clip leakage")
+        train_clips = selected
     print(f"[train] manifest: {manifest}")
     print(f"[train] split: {len(train_clips)} train | {len(val_clips)} val")
 

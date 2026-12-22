@@ -237,6 +237,9 @@ def convert(onnx_path: Path, out_ckpt: Path, out_bases_dir: Path, out_cfg: Path)
 
     # 5. Save matching YAML config (lora.rank: 0)
     src_yaml = Path(__file__).resolve().parents[1] / "configs" / "friends_shared_dev.yaml"
+    if not src_yaml.exists():
+        src_yaml = Path(__file__).resolve().parents[2] / "rabbit-main/configs/friends_shared_dev.yaml"
+    out_cfg.parent.mkdir(parents=True, exist_ok=True)
     yaml_txt = src_yaml.read_text()
     yaml_txt = yaml_txt.replace("  rank: 16", "  rank: 0")
     yaml_txt = yaml_txt.replace("  alpha: 32", "  alpha: 0")
