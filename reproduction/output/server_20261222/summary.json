@@ -1,0 +1,74 @@
+{
+  "tasks": {
+    "friends": {
+      "label": "P0 Friends 预训练推理",
+      "entry": "friends",
+      "status": "blocked",
+      "reason": "缺少六人配对的 fsaverage6 ROI、音频及冻结划分。sub-04 无大于 1 MiB 的 CIFTI，未找到完整 MNI 预处理 BOLD。",
+      "metrics": null
+    },
+    "retention": {
+      "label": "P1 Friends 创新模型评估",
+      "entry": "friends --joint",
+      "status": "blocked",
+      "reason": "缺少六人配对的 fsaverage6 ROI、音频及冻结划分。sub-04 无大于 1 MiB 的 CIFTI，未找到完整 MNI 预处理 BOLD。 同时缺少创新模型训练权重。",
+      "metrics": null
+    },
+    "partial": {
+      "label": "P2 Friends 部分训练",
+      "entry": "partial",
+      "status": "blocked",
+      "reason": "缺少六人配对的 fsaverage6 ROI、音频及冻结划分。sub-04 无大于 1 MiB 的 CIFTI，未找到完整 MNI 预处理 BOLD。",
+      "metrics": null
+    },
+    "full": {
+      "label": "P3 Friends 全量训练",
+      "entry": "full",
+      "status": "blocked",
+      "reason": "缺少六人配对的 fsaverage6 ROI、音频及冻结划分。sub-04 无大于 1 MiB 的 CIFTI，未找到完整 MNI 预处理 BOLD。",
+      "metrics": null
+    },
+    "moth": {
+      "status": "course_only",
+      "metrics": {
+        "lang20": 0.04927267379462137,
+        "all30": 0.03666448007303794
+      }
+    },
+    "basis": {
+      "status": "proxy_only",
+      "metrics": {
+        "sid0": {
+          "all30": 0.03666408736038041,
+          "lang20": 0.049272962035320236
+        },
+        "shared": {
+          "all30": 0.03516856904000936,
+          "lang20": 0.047834991419949804
+        },
+        "avg_dev": {
+          "all30": 0.03629846465902725,
+          "lang20": 0.04863561721504084
+        },
+        "source": {
+          "all30": 0.04500490600264127,
+          "lang20": 0.05372559477825584
+        },
+        "moth": {
+          "all30": 0.05021834618382419,
+          "lang20": 0.06011325484331094
+        }
+      }
+    }
+  },
+  "large_cifti": {
+    "sub-01": 292,
+    "sub-02": 293,
+    "sub-03": 291,
+    "sub-04": 0,
+    "sub-05": 289,
+    "sub-06": 293
+  },
+  "paired_format_candidates": 0,
+  "onnx_sha256": "7ddbb77528b687fcd23bd2defbcdc55390f1c27822611ae57305c7d55282d600"
+}

@@ -1,0 +1,7 @@
+{
+  "label": "P0 Friends 预训练推理",
+  "entry": "friends",
+  "status": "blocked",
+  "reason": "缺少六人配对的 fsaverage6 ROI、音频及冻结划分。sub-04 无大于 1 MiB 的 CIFTI，未找到完整 MNI 预处理 BOLD。",
+  "metrics": null
+}

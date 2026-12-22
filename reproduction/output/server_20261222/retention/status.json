@@ -1,0 +1,7 @@
+{
+  "label": "P1 Friends 创新模型评估",
+  "entry": "friends --joint",
+  "status": "blocked",
+  "reason": "缺少六人配对的 fsaverage6 ROI、音频及冻结划分。sub-04 无大于 1 MiB 的 CIFTI，未找到完整 MNI 预处理 BOLD。 同时缺少创新模型训练权重。",
+  "metrics": null
+}
