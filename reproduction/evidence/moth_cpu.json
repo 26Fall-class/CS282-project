@@ -1,0 +1,368 @@
+{
+  "parity": {
+    "stories": [
+      "adollshouse",
+      "adventuresinsayingyes",
+      "afatherscover"
+    ],
+    "shape": [
+      30,
+      41394
+    ],
+    "max_abs": 5.479902029037476e-06,
+    "r": 0.9999999999912321
+  },
+  "hits": {
+    "UTS09": 1.0,
+    "UTS10": 1.0
+  },
+  "hashes": {
+    "flat_to_fs6.i32": "bc8a031c9bf4604f29ae95016253c0cf3ea21ee85fc54c73ff519b5de89e64de",
+    "rabbit_fp32.onnx": "7ddbb77528b687fcd23bd2defbcdc55390f1c27822611ae57305c7d55282d600",
+    "local_model/model.pt": "374ba74641e3f6a8cf050fa0627be7728e8713c2f7219e06e76e1feba1409bac",
+    "sphere_left.gii.gz": "7a77a1b4627c91d2b03e9e60a8a640bc984b9702ba6958e6b290443a754a18c0",
+    "sphere_right.gii.gz": "9fa483bbc6c62baf9f5d688dd79730592e7d975e77a590adc68b8973ec943391",
+    "moth inconsistency\\derivatives\\preprocessed_data\\UTS09\\theclosetthatateeverything.hf5": "f0e51622a5713c0c8af7fb2656220a4b7d79a13b4c97274e4a611937f65a045a",
+    "moth inconsistency\\derivatives\\preprocessed_data\\UTS10\\theclosetthatateeverything.hf5": "80a414f5808a3c4f8c53dd744c8f09a05ff7a04e44640009f38d08093c0dd8ae",
+    "moth inconsistency\\stimuli\\theclosetthatateeverything.wav": "1706cdea7d4ed6991e74d45e2e682fd168cc8d65fb46f2abaf91c2c81763d097",
+    "moth inconsistency\\derivatives\\preprocessed_data\\UTS09\\tildeath.hf5": "181a0c06e65e1133c23d1b14f52619f5bdb2f932642b06081b536129ef4f8b8c",
+    "moth inconsistency\\derivatives\\preprocessed_data\\UTS10\\tildeath.hf5": "aae287fc2a939f0a27e503430a1e7a16a1363762513a7fd0341e9bdd80bd0a9f",
+    "moth inconsistency\\stimuli\\tildeath.wav": "27ba753d6e5796c1cd978399de2d87f682a2a54c46b1eb4519f20c27ed060b83",
+    "moth inconsistency\\derivatives\\preprocessed_data\\UTS09\\undertheinfluence.hf5": "ed48a613686ff258d3370c716726c89cc11390d6c00fd6841cde41da315febd4",
+    "moth inconsistency\\derivatives\\preprocessed_data\\UTS10\\undertheinfluence.hf5": "c48ac05eb46252ea2c4951d66ada03d91f4a41ff086a55ece0da70fc0c91073d",
+    "moth inconsistency\\stimuli\\undertheinfluence.wav": "c7ab5b6907220c7e2c8547deb2e71c22aaf783491ca2545777b62656243e487a",
+    "moth inconsistency\\derivatives\\preprocessed_data\\UTS09\\wheretheressmoke.hf5": "ad1a3528c6927b806fc385758304eebcad7eed8a2eb2db3e79e384888656eb5a",
+    "moth inconsistency\\derivatives\\preprocessed_data\\UTS10\\wheretheressmoke.hf5": "c88000f6015f74b7a0b81ca0e25835fad6be7c0026babf63afc1f9cdb3cbbd00",
+    "moth inconsistency\\stimuli\\wheretheressmoke.wav": "eb18af15cf390064f410f5d5f3e2b9c6c5068c9ec9af302e4ebee743a72bddc5"
+  },
+  "stories": {
+    "theclosetthatateeverything": {
+      "UTS09": {
+        "sid0": {
+          "aud_primary_lh": 0.04811880737543106,
+          "aud_primary_rh": 0.03145657107234001,
+          "aud_belt_lh": 0.05315621569752693,
+          "aud_belt_rh": 0.027988210320472717,
+          "stg_sts_lh": 0.0054098558612167835,
+          "stg_sts_rh": 0.01925845257937908,
+          "temporal_pole_lh": 0.00837695226073265,
+          "temporal_pole_rh": 0.006500431336462498,
+          "posterior_temp_lh": 0.01582689769566059,
+          "posterior_temp_rh": 0.03593910112977028,
+          "angular_gyrus_lh": 0.019337425008416176,
+          "angular_gyrus_rh": 0.028073355555534363,
+          "supramarginal_lh": 0.0011115549132227898,
+          "supramarginal_rh": -0.004746701568365097,
+          "ifg_lh": 0.03183631971478462,
+          "ifg_rh": 0.041317734867334366,
+          "mfg_dlpfc_lh": 0.03313314914703369,
+          "mfg_dlpfc_rh": 0.03216203302145004,
+          "mpfc_tom_lh": -0.005567497108131647,
+          "mpfc_tom_rh": 0.012944122776389122,
+          "precuneus_pcc_lh": 0.005488252732902765,
+          "precuneus_pcc_rh": 0.00696062296628952,
+          "motor_lh": 0.020171640440821648,
+          "motor_rh": 0.02234647050499916,
+          "insula_fop_lh": 0.029124058783054352,
+          "insula_fop_rh": 0.02773669734597206,
+          "visual_early_lh": 0.05447741597890854,
+          "visual_early_rh": 0.04647958278656006,
+          "visual_higher_lh": 0.055828679352998734,
+          "visual_higher_rh": 0.05804773047566414
+        }
+      },
+      "UTS10": {
+        "sid0": {
+          "aud_primary_lh": 0.046115677803754807,
+          "aud_primary_rh": 0.022301197052001953,
+          "aud_belt_lh": 0.055200573056936264,
+          "aud_belt_rh": 0.025522062554955482,
+          "stg_sts_lh": 0.026367226615548134,
+          "stg_sts_rh": 0.04439239576458931,
+          "temporal_pole_lh": 0.0028861495666205883,
+          "temporal_pole_rh": 0.004084136802703142,
+          "posterior_temp_lh": 0.026575854048132896,
+          "posterior_temp_rh": -0.00816749781370163,
+          "angular_gyrus_lh": 0.03014005348086357,
+          "angular_gyrus_rh": 0.0395294725894928,
+          "supramarginal_lh": 0.0055530681274831295,
+          "supramarginal_rh": 0.03232751414179802,
+          "ifg_lh": 0.030126499012112617,
+          "ifg_rh": 0.04279042407870293,
+          "mfg_dlpfc_lh": 0.02572309784591198,
+          "mfg_dlpfc_rh": 0.03299318253993988,
+          "mpfc_tom_lh": 0.03238111734390259,
+          "mpfc_tom_rh": 0.03210271894931793,
+          "precuneus_pcc_lh": 0.005846837069839239,
+          "precuneus_pcc_rh": 0.0276190098375082,
+          "motor_lh": 0.0029843708034604788,
+          "motor_rh": 0.020561544224619865,
+          "insula_fop_lh": 0.015572890639305115,
+          "insula_fop_rh": 0.04247913882136345,
+          "visual_early_lh": -0.02129027247428894,
+          "visual_early_rh": -0.016715437173843384,
+          "visual_higher_lh": -0.012380363419651985,
+          "visual_higher_rh": -0.028364062309265137
+        }
+      }
+    },
+    "tildeath": {
+      "UTS09": {
+        "sid0": {
+          "aud_primary_lh": 0.09491986781358719,
+          "aud_primary_rh": 0.08584801107645035,
+          "aud_belt_lh": 0.05909688398241997,
+          "aud_belt_rh": 0.06187501922249794,
+          "stg_sts_lh": 0.01858491264283657,
+          "stg_sts_rh": 0.013399450108408928,
+          "temporal_pole_lh": 0.04138752818107605,
+          "temporal_pole_rh": 0.004785388242453337,
+          "posterior_temp_lh": 0.0236505176872015,
+          "posterior_temp_rh": 0.035376161336898804,
+          "angular_gyrus_lh": 0.019817855209112167,
+          "angular_gyrus_rh": -0.018380772322416306,
+          "supramarginal_lh": -0.002958374097943306,
+          "supramarginal_rh": 0.016253894194960594,
+          "ifg_lh": 0.0816723182797432,
+          "ifg_rh": -0.004483887460082769,
+          "mfg_dlpfc_lh": 0.07748224586248398,
+          "mfg_dlpfc_rh": -0.015159825794398785,
+          "mpfc_tom_lh": -0.02132774516940117,
+          "mpfc_tom_rh": -0.023241369053721428,
+          "precuneus_pcc_lh": -0.018532805144786835,
+          "precuneus_pcc_rh": -0.023098450154066086,
+          "motor_lh": 0.003385688876733184,
+          "motor_rh": 0.012068289332091808,
+          "insula_fop_lh": 0.028810283169150352,
+          "insula_fop_rh": 0.019076084718108177,
+          "visual_early_lh": -0.019936775788664818,
+          "visual_early_rh": -0.01695018820464611,
+          "visual_higher_lh": -0.0022433798294514418,
+          "visual_higher_rh": 0.0091128870844841
+        }
+      },
+      "UTS10": {
+        "sid0": {
+          "aud_primary_lh": 0.0037672100588679314,
+          "aud_primary_rh": -0.03388393670320511,
+          "aud_belt_lh": 0.04699772968888283,
+          "aud_belt_rh": 0.025263555347919464,
+          "stg_sts_lh": 0.09421266615390778,
+          "stg_sts_rh": 0.07670244574546814,
+          "temporal_pole_lh": 0.049543872475624084,
+          "temporal_pole_rh": 0.014581847004592419,
+          "posterior_temp_lh": 0.044707268476486206,
+          "posterior_temp_rh": 0.02456735260784626,
+          "angular_gyrus_lh": 0.01855481043457985,
+          "angular_gyrus_rh": 0.007598233409225941,
+          "supramarginal_lh": 0.020383650436997414,
+          "supramarginal_rh": 0.02722158469259739,
+          "ifg_lh": 0.06764030456542969,
+          "ifg_rh": 0.0961909219622612,
+          "mfg_dlpfc_lh": 0.05315713211894035,
+          "mfg_dlpfc_rh": 0.05782673507928848,
+          "mpfc_tom_lh": 0.04625670611858368,
+          "mpfc_tom_rh": 0.038488972932100296,
+          "precuneus_pcc_lh": 0.01596769690513611,
+          "precuneus_pcc_rh": 0.024811722338199615,
+          "motor_lh": 0.032715022563934326,
+          "motor_rh": 0.03356458991765976,
+          "insula_fop_lh": 0.021861031651496887,
+          "insula_fop_rh": 0.04189750924706459,
+          "visual_early_lh": -0.01791815273463726,
+          "visual_early_rh": -0.010187816806137562,
+          "visual_higher_lh": -0.05412086844444275,
+          "visual_higher_rh": -0.06368567049503326
+        }
+      }
+    },
+    "undertheinfluence": {
+      "UTS09": {
+        "sid0": {
+          "aud_primary_lh": 0.09599205106496811,
+          "aud_primary_rh": 0.07025404274463654,
+          "aud_belt_lh": 0.10780368000268936,
+          "aud_belt_rh": 0.07529117912054062,
+          "stg_sts_lh": 0.05939437821507454,
+          "stg_sts_rh": 0.04061483219265938,
+          "temporal_pole_lh": 0.04881511628627777,
+          "temporal_pole_rh": 0.007241685874760151,
+          "posterior_temp_lh": 0.02888905070722103,
+          "posterior_temp_rh": 0.030662797391414642,
+          "angular_gyrus_lh": 0.043850913643836975,
+          "angular_gyrus_rh": 0.021368108689785004,
+          "supramarginal_lh": 0.024013835936784744,
+          "supramarginal_rh": 0.038845691829919815,
+          "ifg_lh": 0.06251522898674011,
+          "ifg_rh": 0.015769265592098236,
+          "mfg_dlpfc_lh": 0.08352552354335785,
+          "mfg_dlpfc_rh": 0.010404129512608051,
+          "mpfc_tom_lh": 0.015852956101298332,
+          "mpfc_tom_rh": 0.00514101330190897,
+          "precuneus_pcc_lh": -0.018714694306254387,
+          "precuneus_pcc_rh": -0.021036768332123756,
+          "motor_lh": 0.011551141738891602,
+          "motor_rh": 0.011352412402629852,
+          "insula_fop_lh": 0.04030047729611397,
+          "insula_fop_rh": 0.04490285739302635,
+          "visual_early_lh": 0.0006488256040029228,
+          "visual_early_rh": -0.0053068846464157104,
+          "visual_higher_lh": 0.004369386471807957,
+          "visual_higher_rh": 0.006112603936344385
+        }
+      },
+      "UTS10": {
+        "sid0": {
+          "aud_primary_lh": 0.13735155761241913,
+          "aud_primary_rh": 0.07784903049468994,
+          "aud_belt_lh": 0.11778932809829712,
+          "aud_belt_rh": 0.08557409048080444,
+          "stg_sts_lh": 0.0673748329281807,
+          "stg_sts_rh": 0.07747316360473633,
+          "temporal_pole_lh": 0.007821565493941307,
+          "temporal_pole_rh": 0.011891256086528301,
+          "posterior_temp_lh": 0.037145230919122696,
+          "posterior_temp_rh": 0.03404294699430466,
+          "angular_gyrus_lh": 0.06026529520750046,
+          "angular_gyrus_rh": 0.034663885831832886,
+          "supramarginal_lh": 0.011726419441401958,
+          "supramarginal_rh": 0.04531126096844673,
+          "ifg_lh": 0.04908020794391632,
+          "ifg_rh": 0.11238894611597061,
+          "mfg_dlpfc_lh": 0.023928917944431305,
+          "mfg_dlpfc_rh": 0.07533038407564163,
+          "mpfc_tom_lh": 0.018699295818805695,
+          "mpfc_tom_rh": 0.019372308626770973,
+          "precuneus_pcc_lh": 0.030738815665245056,
+          "precuneus_pcc_rh": 0.059806350618600845,
+          "motor_lh": -0.00213243649341166,
+          "motor_rh": 0.012525630183517933,
+          "insula_fop_lh": 0.040057115256786346,
+          "insula_fop_rh": 0.04245875030755997,
+          "visual_early_lh": 0.007429822348058224,
+          "visual_early_rh": 0.010048617608845234,
+          "visual_higher_lh": -0.021825116127729416,
+          "visual_higher_rh": -0.03725837543606758
+        }
+      }
+    },
+    "wheretheressmoke": {
+      "UTS09": {
+        "sid0": {
+          "aud_primary_lh": 0.12570397555828094,
+          "aud_primary_rh": 0.15159913897514343,
+          "aud_belt_lh": 0.1251882165670395,
+          "aud_belt_rh": 0.11884918808937073,
+          "stg_sts_lh": 0.07995285838842392,
+          "stg_sts_rh": 0.1658543199300766,
+          "temporal_pole_lh": 0.05461910367012024,
+          "temporal_pole_rh": 0.0344240739941597,
+          "posterior_temp_lh": 0.050666939467191696,
+          "posterior_temp_rh": 0.07724712044000626,
+          "angular_gyrus_lh": 0.07464218884706497,
+          "angular_gyrus_rh": 0.06501481682062149,
+          "supramarginal_lh": 0.08409351110458374,
+          "supramarginal_rh": 0.07526152580976486,
+          "ifg_lh": 0.09186894446611404,
+          "ifg_rh": 0.0857618898153305,
+          "mfg_dlpfc_lh": 0.09750283509492874,
+          "mfg_dlpfc_rh": 0.05718642473220825,
+          "mpfc_tom_lh": 0.07389664649963379,
+          "mpfc_tom_rh": 0.07724544405937195,
+          "precuneus_pcc_lh": 0.02669212594628334,
+          "precuneus_pcc_rh": 0.04101922735571861,
+          "motor_lh": 0.024954834952950478,
+          "motor_rh": 0.039262015372514725,
+          "insula_fop_lh": 0.07003200054168701,
+          "insula_fop_rh": 0.07155665010213852,
+          "visual_early_lh": 0.007447373121976852,
+          "visual_early_rh": -0.00030540168518200517,
+          "visual_higher_lh": 0.011539125815033913,
+          "visual_higher_rh": -0.030416108667850494
+        }
+      },
+      "UTS10": {
+        "sid0": {
+          "aud_primary_lh": 0.15018221735954285,
+          "aud_primary_rh": 0.06798837333917618,
+          "aud_belt_lh": 0.1407303512096405,
+          "aud_belt_rh": 0.11577649414539337,
+          "stg_sts_lh": 0.1542821228504181,
+          "stg_sts_rh": 0.13704422116279602,
+          "temporal_pole_lh": 0.055199798196554184,
+          "temporal_pole_rh": 0.04748356342315674,
+          "posterior_temp_lh": 0.142314150929451,
+          "posterior_temp_rh": 0.03927408158779144,
+          "angular_gyrus_lh": 0.1264306604862213,
+          "angular_gyrus_rh": 0.06500062346458435,
+          "supramarginal_lh": 0.02409028261899948,
+          "supramarginal_rh": -0.004630040377378464,
+          "ifg_lh": 0.07613276690244675,
+          "ifg_rh": 0.13895398378372192,
+          "mfg_dlpfc_lh": 0.09742721170186996,
+          "mfg_dlpfc_rh": 0.11170859634876251,
+          "mpfc_tom_lh": 0.06432004272937775,
+          "mpfc_tom_rh": 0.056883007287979126,
+          "precuneus_pcc_lh": 0.08213121443986893,
+          "precuneus_pcc_rh": 0.10942180454730988,
+          "motor_lh": -0.0053408183157444,
+          "motor_rh": -0.010340145789086819,
+          "insula_fop_lh": 0.019364699721336365,
+          "insula_fop_rh": 0.015245163813233376,
+          "visual_early_lh": -0.03393130376935005,
+          "visual_early_rh": -0.04894503206014633,
+          "visual_higher_lh": -0.017920522019267082,
+          "visual_higher_rh": -0.051523856818675995
+        }
+      }
+    }
+  },
+  "shapes": {
+    "theclosetthatateeverything": {
+      "pred": [
+        304,
+        41394
+      ],
+      "audio_TR": 324,
+      "hf5_TR": 314
+    },
+    "tildeath": {
+      "pred": [
+        313,
+        41394
+      ],
+      "audio_TR": 333,
+      "hf5_TR": 323
+    },
+    "undertheinfluence": {
+      "pred": [
+        294,
+        41394
+      ],
+      "audio_TR": 313,
+      "hf5_TR": 304
+    },
+    "wheretheressmoke": {
+      "pred": [
+        281,
+        41394
+      ],
+      "audio_TR": 300,
+      "hf5_TR": 291
+    }
+  },
+  "per_subject": {
+    "UTS09": {
+      "sid0": {
+        "all30": 0.03581141417089384,
+        "lang20": 0.04553819643333554
+      }
+    },
+    "UTS10": {
+      "sid0": {
+        "all30": 0.037513545982073994,
+        "lang20": 0.05300495525007136
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "lang20": {
+    "original": 0.049271575841703455,
+    "source": 0.04380139730710653,
+    "moth": 0.04740733504440868,
+    "permuted": 0.03897533595072673
+  },
+  "archived": 0.0491783021723677,
+  "difference": 9.327366933575831e-05,
+  "valid_TR": 1192,
+  "prediction_hashes": {
+    "external_smoke\\prediction.npy": "dd9d21d4a90c4c2de91c8c9b290251436b34df9b01402ad9dd407f5cc2913818",
+    "cpu_replay\\theclosetthatateeverything.npy": "1ed0aef537b1cfb0d170f3b0716e81a51aa4d6232221ba1e7af0c64e7057d961",
+    "cpu_replay\\tildeath.npy": "c34f31dec2cd68952f7d0d1735fd6ff64e49698920138996e5193962e7a8231f",
+    "cpu_replay\\undertheinfluence.npy": "b7d47a6cd54f69abb1f5ee1a65c6eae400558108146ee0eaba6b9d6b2bd6b77c",
+    "cpu_replay\\wheretheressmoke.npy": "465aa9b9587b5404fadb0c824dc943a67bebe8d5dd67d8d43be2cb3fce10c574"
+  }
+}

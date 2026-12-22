@@ -1,0 +1,121 @@
+{
+  "hashes": {
+    "exp1_pt_uds/metrics_all.json": "07f2192011f5d3aa94be4db17f40bde0f3a996f6f6313134154c1e2deb27b80c",
+    "exp1_pt_uds/phase_diagnostic.json": "41b881d1619d05a0d59fb16fb04a70bdcb29ddd3391b0a5afd906e98f3f894e6",
+    "exp1_pt_uds/roi_isc_train8.json": "f570659efe9a171aa3f9fdac3e3696f98b79e8364a3d47c56404fde8c4e411e7",
+    "exp2_sr_adafs/metrics.json": "993bb6a374391d35383f2b114f7ad801fc919322506c5db07bb29648012de9ec",
+    "exp3_ml_ltpe/metrics.json": "63ac4e360780f191afcd81ebee5116e9351bf4decd423ad17a43df02104018cd",
+    "exp4_bilinear_cf/metrics.json": "265cf61868eceff17b1ed01808cc150793b2e957168bcf5db58eb88f56a6b9cc",
+    "exp5_trw_mechanistic/metrics.json": "a4cc39b24bedecb4d5c50e4d8fb30b095f43ce709862794ab617081af27f06f7",
+    "exp6_retrieval/metrics.json": "428e05509476bcbd5e9d74f3fbef98df41317d5492c031de3ae58db5e35cf8be",
+    "moth_ft_joint10/metrics.json": "d012ff33344f41900739e855d53a454f3b356efd2d623e41b3a6646d0c855661",
+    "narratives_21styear_eval/fewshot_appE2.json": "50710ef63d41b218d0ccd94dc57a4529b03a1ab44ff7655caffc9791817f2259",
+    "narratives_21styear_eval/metrics.json": "29c4f07edd80f0a14221aaa3283ca1ebe1d6c3fe3f2b7c92ae45fc9ce99821db"
+  },
+  "exp1": {
+    "Friends_PT": {
+      "UTS09": 0.045424477914639286,
+      "UTS10": 0.05293212643009611,
+      "unseen": 0.0491783021723677,
+      "seen": 0.05566603269858206,
+      "fixed": 0.26609960081538153,
+      "higher_fixed": 0.13176968223467872,
+      "oracle": 0.26609960081538153,
+      "shift": 2,
+      "higher_oracle": 0.13176968223467872,
+      "warm_frames": null
+    },
+    "Naive_Joint8": {
+      "UTS09": 0.0748840576648945,
+      "UTS10": 0.07380368517406169,
+      "unseen": 0.0743438714194781,
+      "seen": 0.12422295507021773,
+      "fixed": 0.2446358006848536,
+      "higher_fixed": 0.1382015040787638,
+      "oracle": 0.26768705038506135,
+      "shift": 3,
+      "higher_oracle": 0.14594965335127896,
+      "warm_frames": null
+    },
+    "PT_Anchor_Joint8": {
+      "UTS09": 0.07541695795880514,
+      "UTS10": 0.06928127956634852,
+      "unseen": 0.07234911876257683,
+      "seen": 0.1189184820299488,
+      "fixed": 0.2508047536938304,
+      "higher_fixed": 0.12894211870288053,
+      "oracle": 0.2647526785290567,
+      "shift": 3,
+      "higher_oracle": 0.13881827423826226,
+      "warm_frames": null
+    },
+    "PT_UDS_RABBiT": {
+      "UTS09": 0.07667010063305497,
+      "UTS10": 0.06834469979803544,
+      "unseen": 0.0725074002155452,
+      "seen": 0.11910964690915762,
+      "fixed": 0.24487376709598144,
+      "higher_fixed": 0.12076686559334344,
+      "oracle": 0.2609250317426377,
+      "shift": 3,
+      "higher_oracle": 0.13316142454318994,
+      "warm_frames": null,
+      "fixed_by_alpha": {
+        "alpha_0.0": 0.24487376709598144,
+        "alpha_0.5": 0.24714894867904405,
+        "alpha_1.0": 0.2469650375238229
+      }
+    },
+    "LTPE_Joint8": {
+      "UTS09": 0.0758837722169119,
+      "UTS10": 0.07406969405419658,
+      "unseen": 0.07497673313555424,
+      "seen": 0.12461303620407307,
+      "fixed": 0.26694086408951506,
+      "higher_fixed": 0.14580105391364678,
+      "oracle": 0.26694086408951506,
+      "shift": 2,
+      "higher_oracle": 0.14580105391364678,
+      "warm_frames": -50.84386444091797
+    },
+    "LTPE_UDS_RABBiT": {
+      "UTS09": 0.07704128842597129,
+      "UTS10": 0.07162834379123524,
+      "unseen": 0.07433481610860326,
+      "seen": 0.12415482098804204,
+      "fixed": 0.2692953196167685,
+      "higher_fixed": 0.1422656895214459,
+      "oracle": 0.2692953196167685,
+      "shift": 2,
+      "higher_oracle": 0.1422656895214459,
+      "warm_frames": -50.854061126708984,
+      "fixed_by_alpha": {
+        "alpha_0.0": 0.2692953196167685,
+        "alpha_0.5": 0.27039710755587854,
+        "alpha_1.0": 0.2695077338394202
+      }
+    }
+  },
+  "joint10": {
+    "zero_shot_r_group": 0.13811286047566682,
+    "joint_r_group": 0.2268088017590344
+  },
+  "fewshot": {
+    "friends_pt": {
+      "zero_shot_test": 0.14605250033897763,
+      "200": 0.15531841684036396,
+      "400": 0.16488532653395738,
+      "800": 0.1720121420656328,
+      "1200": 0.17705623908451304,
+      "1600": 0.1805656234221445
+    },
+    "moth_joint10": {
+      "zero_shot_test": 0.14797972947037658,
+      "200": 0.13701520252887384,
+      "400": 0.1549965710128507,
+      "800": 0.17038524104582237,
+      "1200": 0.17915951764646984,
+      "1600": 0.18501945858199487
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # RABBiT 复现与迁移对照
 
-从仓库根目录执行。需要安装 rabbit-main 的训练依赖以及 scikit-learn、onnx、onnxruntime、librosa。默认使用 CUDA。每次指定新的输出目录。下列命令是运行入口，尚无真实数据结果。
+从仓库根目录执行。需要安装 rabbit-main 的训练依赖以及 scikit-learn、onnx、onnxruntime、librosa。默认使用 CUDA。每次指定新的输出目录。下列命令为 run.py 的运行入口。独立 CPU 复算、真实数据结果及限制见 [Evidence audit](AUDIT.md)。
 
 ## 数据与划分
 
@@ -34,4 +34,4 @@ Moth 使用组员的 rabbit_innovations/cache 下 moth_w2v_feats 和 moth_fs6。
 
     python -m unittest discover -s reproduction -v
 
-合成测试覆盖划分、相关系数、训练集 PCA 及等秩对照。尚需真实权重与数据验证端到端推理、训练和实验结论。
+合成测试覆盖划分、相关系数、训练集 PCA 及等秩对照。Moth 留出基线已单独复算。Friends 配对推理、训练与跨数据集基底增益仍待验证。

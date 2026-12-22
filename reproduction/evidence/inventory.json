@@ -1,0 +1,157 @@
+{
+  "friends": {
+    "sub-01": {
+      "runs": 292,
+      "tasks": 292,
+      "seasons": {
+        "s01": 48,
+        "s02": 48,
+        "s03": 50,
+        "s04": 48,
+        "s05": 48,
+        "s06": 50
+      },
+      "cifti_large": 292,
+      "mni_runs": 292,
+      "mni_large": 292,
+      "sample": "sub-01_ses-001_task-s01e02a_space-fsLR_den-91k_bold.dtseries.nii",
+      "shape": [
+        482,
+        91282
+      ],
+      "tr": 1.49,
+      "minimum_bytes": 156903728,
+      "sample_hash": "8df6c27744e4d8ef3f10aeff4f79c631a65a9cd779369c44846a1c34a563b766"
+    },
+    "sub-02": {
+      "runs": 293,
+      "tasks": 292,
+      "seasons": {
+        "s01": 48,
+        "s02": 48,
+        "s03": 50,
+        "s04": 48,
+        "s05": 49,
+        "s06": 50
+      },
+      "cifti_large": 293,
+      "mni_runs": 293,
+      "mni_large": 293,
+      "sample": "sub-02_ses-001_task-s01e02a_space-fsLR_den-91k_bold.dtseries.nii",
+      "shape": [
+        482,
+        91282
+      ],
+      "tr": 1.49,
+      "minimum_bytes": 12678168,
+      "sample_hash": "46b53273f288a44b306bd62d609b7341b9b5ce7c78773210a4d1478e68a6c23a"
+    },
+    "sub-03": {
+      "runs": 291,
+      "tasks": 291,
+      "seasons": {
+        "s01": 48,
+        "s02": 48,
+        "s03": 50,
+        "s04": 48,
+        "s05": 47,
+        "s06": 50
+      },
+      "cifti_large": 291,
+      "mni_runs": 291,
+      "mni_large": 291,
+      "sample": "sub-03_ses-001_task-s01e02a_space-fsLR_den-91k_bold.dtseries.nii",
+      "shape": [
+        482,
+        91282
+      ],
+      "tr": 1.49,
+      "minimum_bytes": 156903728,
+      "sample_hash": "03d6c3ac4a75c63df6be2178c896b685ab184d1cd462085a72d99118eb33d06e"
+    },
+    "sub-04": {
+      "runs": 198,
+      "tasks": 198,
+      "seasons": {
+        "s01": 48,
+        "s02": 48,
+        "s03": 50,
+        "s04": 48,
+        "s05": 4
+      },
+      "cifti_large": 0,
+      "mni_runs": 198,
+      "mni_large": 0
+    },
+    "sub-05": {
+      "runs": 289,
+      "tasks": 289,
+      "seasons": {
+        "s01": 48,
+        "s02": 48,
+        "s03": 50,
+        "s04": 45,
+        "s05": 48,
+        "s06": 50
+      },
+      "cifti_large": 289,
+      "mni_runs": 289,
+      "mni_large": 289,
+      "sample": "sub-05_ses-001_task-s01e02a_space-fsLR_den-91k_bold.dtseries.nii",
+      "shape": [
+        482,
+        91282
+      ],
+      "tr": 1.49,
+      "minimum_bytes": 156903728,
+      "sample_hash": "c0b0384d169dfb77658e01f440a0564e12b6a566cd66a49d9498c4aa6f23759f"
+    },
+    "sub-06": {
+      "runs": 293,
+      "tasks": 292,
+      "seasons": {
+        "s01": 48,
+        "s02": 49,
+        "s03": 50,
+        "s04": 48,
+        "s05": 48,
+        "s06": 50
+      },
+      "cifti_large": 293,
+      "mni_runs": 293,
+      "mni_large": 293,
+      "sample": "sub-06_ses-001_task-s01e02a_space-fsLR_den-91k_bold.dtseries.nii",
+      "shape": [
+        482,
+        91282
+      ],
+      "tr": 1.49,
+      "minimum_bytes": 156903728,
+      "sample_hash": "7e6a85a81b10373f8c98d7fd4f6b5c2f5283f42cbda99edbc9c4a95444e91c6c"
+    }
+  },
+  "friends_formats": {
+    "mp3": 0,
+    "mp4": 0,
+    "wav": 0,
+    "flac": 0,
+    "m4a": 0,
+    "mkv": 0,
+    "npy": 0,
+    "npz": 0,
+    "gii": 0
+  },
+  "moth_hf5": {
+    "UTS01": 84,
+    "UTS02": 84,
+    "UTS03": 84,
+    "UTS04": 26,
+    "UTS05": 27,
+    "UTS06": 27,
+    "UTS07": 27,
+    "UTS08": 27,
+    "UTS09": 54,
+    "UTS10": 54
+  },
+  "narratives_runs": 25
+}
