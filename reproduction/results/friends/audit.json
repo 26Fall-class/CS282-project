@@ -1,0 +1,147 @@
+{
+  "subjects": [
+    "01",
+    "02",
+    "03",
+    "05",
+    "06"
+  ],
+  "completed_scans": 1435,
+  "planned_scans": 1435,
+  "nonzero_constant_columns": [
+    {
+      "clip": "s03_e18_b",
+      "subject": "02",
+      "columns": 14
+    },
+    {
+      "clip": "s03_e20_a",
+      "subject": "02",
+      "columns": 7
+    },
+    {
+      "clip": "s03_e18_a",
+      "subject": "02",
+      "columns": 4
+    },
+    {
+      "clip": "s06_e22_a",
+      "subject": "05",
+      "columns": 52
+    },
+    {
+      "clip": "s06_e15_a",
+      "subject": "05",
+      "columns": 49
+    },
+    {
+      "clip": "s06_e21_a",
+      "subject": "05",
+      "columns": 41
+    },
+    {
+      "clip": "s06_e10_a",
+      "subject": "05",
+      "columns": 31
+    },
+    {
+      "clip": "s06_e17_b",
+      "subject": "05",
+      "columns": 70
+    },
+    {
+      "clip": "s06_e11_a",
+      "subject": "05",
+      "columns": 51
+    },
+    {
+      "clip": "s06_e17_a",
+      "subject": "05",
+      "columns": 73
+    },
+    {
+      "clip": "s04_e18_b",
+      "subject": "05",
+      "columns": 1306
+    },
+    {
+      "clip": "s06_e11_b",
+      "subject": "05",
+      "columns": 51
+    },
+    {
+      "clip": "s06_e21_b",
+      "subject": "05",
+      "columns": 35
+    },
+    {
+      "clip": "s06_e24_d",
+      "subject": "05",
+      "columns": 35
+    },
+    {
+      "clip": "s06_e15_d",
+      "subject": "05",
+      "columns": 57
+    },
+    {
+      "clip": "s06_e23_b",
+      "subject": "05",
+      "columns": 51
+    },
+    {
+      "clip": "s06_e15_b",
+      "subject": "05",
+      "columns": 56
+    },
+    {
+      "clip": "s06_e24_a",
+      "subject": "05",
+      "columns": 7
+    },
+    {
+      "clip": "s06_e22_b",
+      "subject": "05",
+      "columns": 41
+    },
+    {
+      "clip": "s06_e24_c",
+      "subject": "05",
+      "columns": 35
+    },
+    {
+      "clip": "s06_e10_b",
+      "subject": "05",
+      "columns": 51
+    },
+    {
+      "clip": "s06_e15_c",
+      "subject": "05",
+      "columns": 73
+    },
+    {
+      "clip": "s06_e23_a",
+      "subject": "05",
+      "columns": 54
+    }
+  ],
+  "test_TR_per_subject": 1783,
+  "p0": {
+    "export_sid0": {
+      "lang20": 0.09340605245612096,
+      "all30": 0.09093549087527208
+    },
+    "shared": {
+      "lang20": 0.09032693344342989,
+      "all30": 0.08822414054030862
+    }
+  },
+  "p2": {
+    "lang20": 0.003127249516346637,
+    "all30": 0.0030147531762546955
+  },
+  "p3_resumed": {
+    "lang20": 0.12840063584852035,
+    "all30": 0.12082792958361097
+  }
+}

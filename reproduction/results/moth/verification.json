@@ -1,0 +1,10 @@
+{
+  "batch8_vs_16": {
+    "roi_count": 240,
+    "max_abs": 2.0798295736312866e-05,
+    "tolerance": 2e-05,
+    "exceeded": 1
+  },
+  "matched_batch_replay": "passed",
+  "unseen_lang20_delta": 2.882406988646835e-07
+}

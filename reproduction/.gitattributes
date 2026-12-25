@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.py text eol=lf
+configs/split.json text eol=lf
+configs/split.sha256 text eol=lf

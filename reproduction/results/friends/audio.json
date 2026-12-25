@@ -1,0 +1,24 @@
+{
+  "clips": 292,
+  "cd": 8,
+  "seconds": 205381.24399999992,
+  "matched": {
+    "sub-01": 292,
+    "sub-02": 292,
+    "sub-03": 291,
+    "sub-04": 0,
+    "sub-05": 289,
+    "sub-06": 292
+  },
+  "missing_audio": {
+    "sub-01": [],
+    "sub-02": [],
+    "sub-03": [],
+    "sub-04": [],
+    "sub-05": [],
+    "sub-06": []
+  },
+  "common_available": 288,
+  "common_all_six": 0,
+  "criterion": "unique task names in CIFTI files > 1 MiB, not fs6 validation"
+}

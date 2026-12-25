@@ -43,7 +43,7 @@ __all__ = [
 ]
 
 
-_CLIP_RE = re.compile(r"^s(\d{2})_e(\d{2})_([ab])$")
+_CLIP_RE = re.compile(r"^s(\d{2})_e(\d{2})_([abcd])$")
 
 
 def parse_clip_name(clip_name: str) -> Optional[tuple[int, int, str]]:

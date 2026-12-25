@@ -115,3 +115,7 @@ torch_cache/
 *.part
 *.partial
 *.crdownload
+
+# Reproduction runs stay on the compute host. Only curated tables are versioned.
+/reproduction/output/
+!/reproduction/results/
