@@ -270,7 +270,7 @@ def load_train8_csr(device: torch.device):
     return unique_train_feats_gpu, offsets, sorted_fmri_gpu, sorted_sub_gpu
 
 
-def train_ltpe_variant(variant: str, device: torch.device) -> None:
+def train_ltpe_variant(variant: str, device: torch.device, *, moth_only: bool = False) -> dict | None:
     use_l2sp = (variant == "LTPE_UDS_RABBiT")
     use_uds = (variant == "LTPE_UDS_RABBiT")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -473,6 +473,10 @@ def train_ltpe_variant(variant: str, device: torch.device) -> None:
     )
 
     # Free Moth train VRAM before 21styear wav2vec2 eval
+    if moth_only:
+        return dict(best_epoch=best_epoch, best_val_lang20=best_val_lang,
+                    warm_delta_frames=warm_delta, learned_delta_frames=best_delta,
+                    history=history, moth=moth_res)
     del unique_train_feats_gpu, sorted_fmri_gpu, sorted_sub_gpu, val_feats_gpu, test_feats_gpu
     torch.cuda.empty_cache()
 

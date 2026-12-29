@@ -19,11 +19,41 @@ python3 scripts/check_results.py
 | [P3 验证](results/friends/validation/scores.csv) | 验证，trained_sid | 0.119350 | 0.111160 |
 | [P3 群体](results/friends/cohort/metrics.json) | 测试，p3_avg_dev_group | 0.211383 | 0.205375 |
 
-逐片段计算各顶点时间序列的 Pearson r，常数列记零。先在 ROI 内平均，再对前 20 个或全部 30 个 ROI 等权平均，片段和被试也等权。群体行以群体平均响应为目标，须与个体结果分开解读。P1 保留性实验缺少联合训练权重，未报告分数。
+逐片段计算各顶点时间序列的 Pearson r，常数列记零。先在 ROI 内平均，再对前 20 个或全部 30 个 ROI 等权平均，片段和被试也等权。群体行以群体平均响应为目标，须与个体结果分开解读。下方 P1 使用 P0 共享读出作为基线。
 
 - 五名被试为 01、02、03、05、06。292 段音频中有 287 个片段满足五人配对条件，共 1,435 份扫描。每人测试集包含 1,783 个有效 TR。[质控汇总](results/friends/audit.json) 列出含常数列的扫描。
 - [冻结清单](configs/split.json) 按 `SHA256(Friends5-v1:<clip>)` 升序取前 4 个作验证、接下来 4 个作测试，其余 279 个作训练。此划分由本项目定义。加载器支持 a、b、c、d 四种片段后缀。
 - P3 从 wav2vec2 初始化，在训练集上拟合组均值和个体 PCA。第 3 轮后服务器中断，第 4 轮从权重和调度步数 10428 恢复，AdamW 动量重新初始化。第 13 轮验证损失最低，约 1.857435。随后连续 5 轮未改善，完成第 18 轮后早停。轮次从 0 开始。连续训练的结果可能与这次恢复运行有差异。
+
+## P1 · Moth 联合微调后还能保留多少 Friends 性能？
+
+在服务器上用同一份预训练模型重新训练五个变体，然后严格重新载入各自的最佳权重。[汇总与权重 SHA256](results/friends/retention/metrics.json) 和 [训练历史、逐片段 ROI 分数](results/friends/retention/) 可离线核查。Δ 为各模型减去 Friends_PT 的 Friends Lang20。
+
+| 模型 | 最佳轮次 | Friends Lang20 | Δ | Friends All30 | Moth 留出两人 Lang20 |
+|---|---:|---:|---:|---:|---:|
+| Friends_PT | — | 0.090327 | 0 | 0.088224 | 0.049273 |
+| Naive_Joint8 | 11 | −0.013256 | −0.103583 | −0.004935 | 0.074322 |
+| PT_Anchor_Joint8 | 21 | 0.076140 | −0.014187 | 0.075653 | 0.072480 |
+| PT_UDS_RABBiT | 20 | 0.076122 | −0.014204 | 0.075803 | 0.072622 |
+| LTPE_Joint8 | 11 | −0.017042 | −0.107369 | −0.008396 | 0.074892 |
+| LTPE_UDS_RABBiT | 18 | 0.045399 | −0.044928 | 0.047389 | 0.074125 |
+
+五名 Friends 被试上，PT_Anchor 和 PT_UDS 都比朴素微调保留更多性能，但均低于预训练基线。PT_UDS 相对 PT_Anchor 的 Lang20 差值约 −0.000017。单次训练无法支持 UDS 带来额外保留收益的结论。PT_Anchor 同时改变位置编码和 L2-SP 正则，LTPE 两组的正则和域分支也不同。Exp1 和 Exp1B 分别最多训练 22 和 18 轮，不能将跨组差异单独归因于 LTPE。
+
+- Moth 覆盖 84 个故事、10 人共 494 份扫描。每个故事按被试逐顶点标准化，非有限列置零。使用冻结骨干，前八人的 77 个训练故事按实际可用配对训练，另 3 个故事按这八人的验证 Lang20 选轮，4 个故事测试。UTS09、10 不参与训练。沿用 Exp1 的 Moth 读出，预训练取槽 0，微调取共享加平均个体偏差，有域分支时启用。LTPE 在 Moth 保留学到的偏移。
+- Friends 使用冻结的四个测试片段，每人 1,783 TR。全部模型只用共享读出，关闭 Moth 域分支，LTPE 偏移归零。结果反映该读出下的保留性。预训练阶段可能见过这些片段。
+
+按下方环境配置好五人 ROI、音频、转换后的 RABBIT_PT、FS6_DIR 和 MOTH_ROOT 后，在 reproduction 下运行。缓存和检查点分别位于 RUN_ROOT/joint_cache 和 RUN_ROOT/retention。输入变动或需要独立重训时使用新 RUN_ROOT。训练默认复用已存在的同名权重。
+
+```bash
+bash scripts/retention.sh baseline
+bash scripts/retention.sh cache
+bash scripts/retention.sh train
+bash scripts/retention.sh evaluate
+python3 scripts/check_retention.py
+```
+
+最后一条只核对仓库归档结果。训练与评估均在 RUN_ROOT/retention 下生成 metrics.json，单独指定 --arms 时汇总仅含本次所选模型和基线。
 
 ## 环境与输入
 
