@@ -1,5 +1,7 @@
 # RABBiT 五人复现实验
 
+[分支与实验导航](../BRANCHES.md) 说明两个复现分支的关系、各实验的结果位置和核查方法。另见 [ML-LTPE 五折与跨故事统计](transfer_statistics/README.md)。
+
 先看 [Friends 测试结果](results/friends/full/metrics.json)、[逐轮损失](results/friends/full/training_history.csv) 和 [群体对照](results/friends/cohort/scores.csv)。在仓库的 `reproduction/` 下执行以下命令，无需模型、数据或 GPU 即可核对冻结划分、分数汇总和最佳轮次。
 
 ```bash

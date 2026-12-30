@@ -1,0 +1,123 @@
+{
+  "registration": {
+    "before": {
+      "dice": 0.9359833840585671,
+      "corr": 0.7851156905316466
+    },
+    "jacobian_range": [
+      0.22404963611935177,
+      3.1874943609445494
+    ],
+    "after": {
+      "dice": 0.9779045087151341,
+      "corr": 0.9000085179919973
+    },
+    "shift_mm_median_p99": [
+      2.5430520509778116,
+      6.288166882076734
+    ],
+    "in_bounds": 1.0,
+    "in_brain": 1.0
+  },
+  "sections": [
+    {
+      "section": 1,
+      "shape": [
+        282,
+        41394
+      ],
+      "subjects": 49,
+      "coverage_median": 0.9883074841764506,
+      "coverage_min": 0.9771947625259699,
+      "elapsed": 48.4
+    },
+    {
+      "section": 2,
+      "shape": [
+        298,
+        41394
+      ],
+      "subjects": 49,
+      "coverage_median": 0.9890322268927864,
+      "coverage_min": 0.9769048654394357,
+      "elapsed": 102.5
+    },
+    {
+      "section": 3,
+      "shape": [
+        340,
+        41394
+      ],
+      "subjects": 49,
+      "coverage_median": 0.9879451128182828,
+      "coverage_min": 0.9769773397110693,
+      "elapsed": 163.7
+    },
+    {
+      "section": 4,
+      "shape": [
+        303,
+        41394
+      ],
+      "subjects": 49,
+      "coverage_median": 0.9887181717157076,
+      "coverage_min": 0.9764217036285452,
+      "elapsed": 231.6
+    },
+    {
+      "section": 5,
+      "shape": [
+        265,
+        41394
+      ],
+      "subjects": 49,
+      "coverage_median": 0.9893221239793206,
+      "coverage_min": 0.9787408803208194,
+      "elapsed": 311.5
+    },
+    {
+      "section": 6,
+      "shape": [
+        343,
+        41394
+      ],
+      "subjects": 49,
+      "coverage_median": 0.988186693723728,
+      "coverage_min": 0.9772189206165145,
+      "elapsed": 420.7
+    },
+    {
+      "section": 7,
+      "shape": [
+        325,
+        41394
+      ],
+      "subjects": 49,
+      "coverage_median": 0.9887664878967967,
+      "coverage_min": 0.9785234575059187,
+      "elapsed": 517.9
+    },
+    {
+      "section": 8,
+      "shape": [
+        292,
+        41394
+      ],
+      "subjects": 49,
+      "coverage_median": 0.9882350099048172,
+      "coverage_min": 0.9780886118761173,
+      "elapsed": 573.3
+    },
+    {
+      "section": 9,
+      "shape": [
+        368,
+        41394
+      ],
+      "subjects": 49,
+      "coverage_median": 0.9882108518142726,
+      "coverage_min": 0.9770498139827029,
+      "elapsed": 641.8
+    }
+  ]
+}

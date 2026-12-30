@@ -1,0 +1,237 @@
+[
+  {
+    "subjects": [
+      "UTS01",
+      "UTS02"
+    ],
+    "tags": [
+      "Friends_PT",
+      "LTPE_Joint8",
+      "ML_LTPE_Joint8"
+    ],
+    "r": [
+      [
+        0.06908000998519129,
+        0.04954610923377913
+      ],
+      [
+        0.10475028617074714,
+        0.08079900578086381
+      ],
+      [
+        0.11214016063604504,
+        0.09603893248131498
+      ]
+    ],
+    "spans": [
+      [
+        "theclosetthatateeverything",
+        0,
+        304
+      ],
+      [
+        "tildeath",
+        304,
+        617
+      ],
+      [
+        "undertheinfluence",
+        617,
+        911
+      ],
+      [
+        "wheretheressmoke",
+        911,
+        1192
+      ]
+    ]
+  },
+  {
+    "subjects": [
+      "UTS03",
+      "UTS04"
+    ],
+    "tags": [
+      "Friends_PT",
+      "LTPE_Joint8",
+      "ML_LTPE_Joint8"
+    ],
+    "r": [
+      [
+        0.09040946043678559,
+        0.04629762862459756
+      ],
+      [
+        0.10611592344939709,
+        0.07873085669998545
+      ],
+      [
+        0.13200582249555737,
+        0.07784746726356388
+      ]
+    ],
+    "spans": [
+      [
+        "theclosetthatateeverything",
+        0,
+        304
+      ],
+      [
+        "tildeath",
+        304,
+        617
+      ],
+      [
+        "undertheinfluence",
+        617,
+        911
+      ],
+      [
+        "wheretheressmoke",
+        911,
+        1192
+      ]
+    ]
+  },
+  {
+    "subjects": [
+      "UTS05",
+      "UTS06"
+    ],
+    "tags": [
+      "Friends_PT",
+      "LTPE_Joint8",
+      "ML_LTPE_Joint8"
+    ],
+    "r": [
+      [
+        0.04895911212661304,
+        0.06705463002435863
+      ],
+      [
+        0.06596514562843367,
+        0.0797609616725822
+      ],
+      [
+        0.06858395563649537,
+        0.09924346614279785
+      ]
+    ],
+    "spans": [
+      [
+        "theclosetthatateeverything",
+        0,
+        304
+      ],
+      [
+        "tildeath",
+        304,
+        617
+      ],
+      [
+        "undertheinfluence",
+        617,
+        911
+      ],
+      [
+        "wheretheressmoke",
+        911,
+        1192
+      ]
+    ]
+  },
+  {
+    "subjects": [
+      "UTS07",
+      "UTS08"
+    ],
+    "tags": [
+      "Friends_PT",
+      "LTPE_Joint8",
+      "ML_LTPE_Joint8"
+    ],
+    "r": [
+      [
+        0.03790007165807765,
+        0.036615795908073775
+      ],
+      [
+        0.06745038306689821,
+        0.04003614042012486
+      ],
+      [
+        0.07755128137650899,
+        0.054239907980081624
+      ]
+    ],
+    "spans": [
+      [
+        "theclosetthatateeverything",
+        0,
+        304
+      ],
+      [
+        "tildeath",
+        304,
+        617
+      ],
+      [
+        "undertheinfluence",
+        617,
+        911
+      ],
+      [
+        "wheretheressmoke",
+        911,
+        1192
+      ]
+    ]
+  },
+  {
+    "subjects": [
+      "UTS09",
+      "UTS10"
+    ],
+    "tags": [
+      "Friends_PT",
+      "LTPE_Joint8",
+      "ML_LTPE_Joint8"
+    ],
+    "r": [
+      [
+        0.045544935720681676,
+        0.05300127245718613
+      ],
+      [
+        0.07589504339266569,
+        0.07388863818341633
+      ],
+      [
+        0.09324431192944757,
+        0.08321929556259419
+      ]
+    ],
+    "spans": [
+      [
+        "theclosetthatateeverything",
+        0,
+        304
+      ],
+      [
+        "tildeath",
+        304,
+        617
+      ],
+      [
+        "undertheinfluence",
+        617,
+        911
+      ],
+      [
+        "wheretheressmoke",
+        911,
+        1192
+      ]
+    ]
+  }
+]

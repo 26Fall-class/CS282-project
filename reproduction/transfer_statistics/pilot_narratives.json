@@ -1,0 +1,62 @@
+{
+  "onsets": {
+    "21styear": 0,
+    "slumlordreach": 3,
+    "tunnel": 0,
+    "sherlock": 3,
+    "pieman": 0,
+    "notthefallintact": 1.5,
+    "prettymouth": 0
+  },
+  "tasks": {
+    "21styear": {
+      "sub-249": "sub-249/func/sub-249_task-21styear_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-254": "sub-254/func/sub-254_task-21styear_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-255": "sub-255/func/sub-255_task-21styear_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-256": "sub-256/func/sub-256_task-21styear_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-257": "sub-257/func/sub-257_task-21styear_space-fsaverage6_hemi-L_desc-clean.func.gii"
+    },
+    "slumlordreach": {
+      "sub-084": "sub-084/func/sub-084_task-slumlordreach_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-144": "sub-144/func/sub-144_task-slumlordreach_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-140": "sub-140/func/sub-140_task-slumlordreach_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-142": "sub-142/func/sub-142_task-slumlordreach_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-138": "sub-138/func/sub-138_task-slumlordreach_space-fsaverage6_hemi-L_desc-clean.func.gii"
+    },
+    "tunnel": {
+      "sub-059": "sub-059/func/sub-059_task-tunnel_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-057": "sub-057/func/sub-057_task-tunnel_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-026": "sub-026/func/sub-026_task-tunnel_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-025": "sub-025/func/sub-025_task-tunnel_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-005": "sub-005/func/sub-005_task-tunnel_space-fsaverage6_hemi-L_desc-clean.func.gii"
+    },
+    "sherlock": {
+      "sub-158": "sub-158/func/sub-158_task-sherlock_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-165": "sub-165/func/sub-165_task-sherlock_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-177": "sub-177/func/sub-177_task-sherlock_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-175": "sub-175/func/sub-175_task-sherlock_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-173": "sub-173/func/sub-173_task-sherlock_space-fsaverage6_hemi-L_desc-clean.func.gii"
+    },
+    "pieman": {
+      "sub-075": "sub-075/func/sub-075_task-pieman_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-020": "sub-020/func/sub-020_task-pieman_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-045": "sub-045/func/sub-045_task-pieman_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-028": "sub-028/func/sub-028_task-pieman_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-050": "sub-050/func/sub-050_task-pieman_space-fsaverage6_hemi-L_desc-clean.func.gii"
+    },
+    "notthefallintact": {
+      "sub-342": "sub-342/func/sub-342_task-notthefallintact_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-319": "sub-319/func/sub-319_task-notthefallintact_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-268": "sub-268/func/sub-268_task-notthefallintact_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-139": "sub-139/func/sub-139_task-notthefallintact_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-143": "sub-143/func/sub-143_task-notthefallintact_space-fsaverage6_hemi-L_desc-clean.func.gii"
+    },
+    "prettymouth": {
+      "sub-101": "sub-101/func/sub-101_task-prettymouth_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-106": "sub-106/func/sub-106_task-prettymouth_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-093": "sub-093/func/sub-093_task-prettymouth_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-089": "sub-089/func/sub-089_task-prettymouth_space-fsaverage6_hemi-L_desc-clean.func.gii",
+      "sub-104": "sub-104/func/sub-104_task-prettymouth_space-fsaverage6_hemi-L_desc-clean.func.gii"
+    }
+  }
+}
