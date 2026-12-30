@@ -16,7 +16,7 @@ def load(name):
 server = load("server_checks.json")["cv"]
 local = load("cv_checked.json")
 rows = load("moth_scores.json")
-assert len(set(s for row in rows for s in row["subjects"])) == 10
+assert len({s for row in rows for s in row["subjects"]}) == 10
 assert all(row["spans"] == rows[0]["spans"] for row in rows)
 notes = [
     "",

@@ -86,13 +86,13 @@ if len(rows) == 5:
         t = mean(d) / se
         u = abs(t) / math.sqrt(4 + t * t)
         cv.append(
-            dict(
-                baseline=tags[i],
-                delta=mean(d),
-                ci95=[mean(d) - 2.776445 * se, mean(d) + 2.776445 * se],
-                p=1 - 1.5 * u + 0.5 * u**3,
-                fold_deltas=d,
-            )
+            {
+                "baseline": tags[i],
+                "delta": mean(d),
+                "ci95": [mean(d) - 2.776445 * se, mean(d) + 2.776445 * se],
+                "p": 1 - 1.5 * u + 0.5 * u**3,
+                "fold_deltas": d,
+            }
         )
     adj = 0
     for k, b in enumerate(sorted(cv, key=lambda a: a["p"])):

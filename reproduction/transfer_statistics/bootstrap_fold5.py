@@ -67,11 +67,11 @@ def boot(pred, truth, spans, layout, ref):
         avg = arr.mean(2)
         for i in (0, 1):
             dif = avg[:, 2] - avg[:, i]
-            results[f"{length}TR_vs_{tags[i]}"] = dict(
-                delta=float(dif[0]),
-                ci95=np.quantile(dif[1:], [0.025, 0.975]).tolist(),
-                ci975=np.quantile(dif[1:], [0.0125, 0.9875]).tolist(),
-            )
+            results[f"{length}TR_vs_{tags[i]}"] = {
+                "delta": float(dif[0]),
+                "ci95": np.quantile(dif[1:], [0.025, 0.975]).tolist(),
+                "ci975": np.quantile(dif[1:], [0.0125, 0.9875]).tolist(),
+            }
 
     return results
 

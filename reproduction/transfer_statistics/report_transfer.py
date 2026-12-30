@@ -30,19 +30,22 @@ def summarize(rows):
         assert abs(p - p2) < 1e-10
         leave = [mean(d[:i] + d[i + 1 :]) for i in range(len(d))]
         tests.append(
-            dict(
-                baseline=tag,
-                delta=mean(d),
-                wins=sum(x > 0 for x in d),
-                p=p,
-                leave_one_out=[min(leave), max(leave)],
-            )
+            {
+                "baseline": tag,
+                "delta": mean(d),
+                "wins": sum(x > 0 for x in d),
+                "p": p,
+                "leave_one_out": [min(leave), max(leave)],
+            }
         )
     prev = 0
     for j, t in enumerate(sorted(tests, key=lambda x: x["p"])):
         prev = max(prev, min(1, t["p"] * (2 - j)))
         t["holm"] = prev
-    return dict(means={t: mean(s[t] for s in rows.values()) for t in tags}, tests=tests)
+    return {
+        "means": {t: mean(s[t] for s in rows.values()) for t in tags},
+        "tests": tests,
+    }
 
 
 lpp = load("transfer_scores.json")["lpp"]
